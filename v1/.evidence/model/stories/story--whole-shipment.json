@@ -1,0 +1,59 @@
+{
+  "type": "story",
+  "id": "whole-shipment",
+  "title": "按标准折扣签约并一次发齐",
+  "kind": "primary",
+  "primaryContextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "steps": [
+    {
+      "id": "sign",
+      "sequence": 1,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetActorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "activity": "签署",
+      "workObjectRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "asOf": "2026-09-01T09:00:00Z",
+      "basedOn": [],
+      "narration": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+      "values": {
+        "id": "order-2026-09-01090000",
+        "signed_at": "2026-09-01T09:00:00Z",
+        "quantity": 4,
+        "unit_price_minor": 1000,
+        "total_minor": 3800
+      }
+    },
+    {
+      "id": "request",
+      "sequence": 2,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetActorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "activity": "发起",
+      "workObjectRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "asOf": "2026-09-01T10:00:00Z",
+      "basedOn": ["sign"],
+      "narration": "订货方按照订单申请整单发货。",
+      "values": {
+        "id": "shipment-request-2026-09-01100000",
+        "started_at": "2026-09-01T10:00:00Z",
+        "expired_at": "2026-09-02T10:00:00Z"
+      }
+    },
+    {
+      "id": "shipped",
+      "sequence": 3,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetActorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "activity": "确认",
+      "workObjectRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "asOf": "2026-09-01T12:00:00Z",
+      "basedOn": ["request"],
+      "narration": "发货方在窗口内一次发齐四件。",
+      "values": {
+        "id": "shipment-receipt-2026-09-01120000",
+        "confirmed_at": "2026-09-01T12:00:00Z",
+        "shipped_quantity": 4
+      }
+    }
+  ]
+}

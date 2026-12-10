@@ -1,0 +1,36 @@
+meta {
+  name: whole-shipment__neg__sign__auth-forbidden-role#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: role.unauthorized
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "quantity": 4,
+    "unit_price_minor": 1000
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

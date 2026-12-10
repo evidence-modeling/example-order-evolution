@@ -1,0 +1,62 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/shipment-confirmations/{shipmentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-09-01T12:00:00Z",
+      "id": "shipment-receipt-2026-09-01120000",
+      "shipped_quantity": 4
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "shipped_quantity": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "发货件数",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "shipped_quantity",
+    "_links"
+  ],
+  "type": "object"
+}

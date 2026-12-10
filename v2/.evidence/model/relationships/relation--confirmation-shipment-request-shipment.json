@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.shipment-request.shipment",
+  "kind": "references",
+  "sourceRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+  "targetRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+  "label": "凭整单发货回执确认整单发货申请",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

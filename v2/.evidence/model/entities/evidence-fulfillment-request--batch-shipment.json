@@ -1,0 +1,54 @@
+{
+  "type": "entity",
+  "id": "124bac64-0ee6-5390-a871-541288253a81",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "key": "request.batch-shipment",
+  "name": "Batch Shipment Request",
+  "label": "分批发货申请",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "responsibleRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+  "fulfillmentAction": "按申请件数分批发货，不改变原订单的整单入口",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.batch-shipment-deadline"
+    },
+    {
+      "name": "batch_quantity",
+      "label": "本批件数",
+      "meaning": "本批件数",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "membership",
+      "label": "会员等级",
+      "meaning": "会员等级",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

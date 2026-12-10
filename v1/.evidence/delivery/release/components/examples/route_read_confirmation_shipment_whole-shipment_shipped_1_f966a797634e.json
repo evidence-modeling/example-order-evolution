@@ -1,0 +1,33 @@
+{
+  "description": "发货方在窗口内一次发齐四件。",
+  "summary": "whole-shipment#shipped",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/orders/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/shipment-requests/{shipmentRequestId}",
+          "name": "request.shipment",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/shipment-confirmations/{shipmentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-09-01T12:00:00Z",
+    "id": "shipment-receipt-2026-09-01120000",
+    "shipped_quantity": 4
+  }
+}

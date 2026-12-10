@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+  "category": "role",
+  "kind": "party",
+  "key": "role.seller",
+  "name": "Seller",
+  "label": "发货方",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "9585a5ab-7019-5067-ab54-051836b482b6",
+  "category": "role",
+  "kind": "party",
+  "key": "role.buyer",
+  "name": "Buyer",
+  "label": "订货方",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab"
+}

@@ -1,0 +1,8 @@
+{
+  "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+  "summary": "whole-shipment#sign",
+  "value": {
+    "quantity": 4,
+    "unit_price_minor": 1000
+  }
+}

@@ -1,0 +1,33 @@
+meta {
+  name: whole-shipment__neg__request__state-duplicate-singleton#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/orders/{{capture_11_1_1}}/shipment
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 9585a5ab-7019-5067-ab54-051836b482b6
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.batch-shipment-deadline",
+  "kind": "derivation",
+  "label": "分批发货申请的办理时限",
+  "description": "分批发货申请的办理时限",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "bindings": {
+    "request": {
+      "ref": "124bac64-0ee6-5390-a871-541288253a81"
+    }
+  },
+  "expression": "request.started_at + duration('24h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "124bac64-0ee6-5390-a871-541288253a81",
+    "attribute": "expired_at"
+  }
+}

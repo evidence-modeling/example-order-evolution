@@ -1,0 +1,98 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+          "templated": true
+        }
+      },
+      "batch_quantity": 2,
+      "batch_total_minor": 1800,
+      "confirmed_at": "2026-09-01T11:00:00Z",
+      "id": "batch-shipment-receipt-2026-09-01110000"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+          "templated": true
+        }
+      },
+      "batch_quantity": 2,
+      "batch_total_minor": 1800,
+      "confirmed_at": "2026-09-02T10:00:00Z",
+      "id": "batch-shipment-receipt-2026-09-02100000"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "batch_quantity": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "本批件数",
+      "readOnly": true
+    },
+    "batch_total_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "本批折后金额（分）",
+      "readOnly": true
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "batch_quantity",
+    "batch_total_minor",
+    "_links"
+  ],
+  "type": "object"
+}

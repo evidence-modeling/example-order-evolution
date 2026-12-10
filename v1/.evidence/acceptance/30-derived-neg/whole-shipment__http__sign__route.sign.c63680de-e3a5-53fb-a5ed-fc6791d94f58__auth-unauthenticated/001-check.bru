@@ -1,0 +1,33 @@
+meta {
+  name: whole-shipment__http__sign__route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "quantity": 4,
+    "unit_price_minor": 1000
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

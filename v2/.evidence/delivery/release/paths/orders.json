@@ -1,0 +1,159 @@
+{
+  "post": {
+    "operationId": "signContractOrder",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign_contract_order_member-batches_sign_1": {
+              "$ref": "../components/examples/route_sign_contract_order_member-batches_sign_1_f71835ca7cc0.json"
+            },
+            "route_sign_contract_order_whole-shipment_sign_2": {
+              "$ref": "../components/examples/route_sign_contract_order_whole-shipment_sign_2_678c6e481259.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "quantity": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "件数"
+              },
+              "unit_price_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "单价（分）"
+              }
+            },
+            "required": [
+              "quantity",
+              "unit_price_minor"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign_contract_order_member-batches_sign_1": {
+                "$ref": "../components/examples/route_sign_contract_order_member-batches_sign_1_20b9c346c759.json"
+              },
+              "route_sign_contract_order_whole-shipment_sign_2": {
+                "$ref": "../components/examples/route_sign_contract_order_whole-shipment_sign_2_5a3eb40e2929.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_order.json"
+            }
+          }
+        },
+        "description": "签署商品订单，双方权责自此成立",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "签署商品订单，双方权责自此成立",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

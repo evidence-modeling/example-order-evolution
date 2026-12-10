@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "requestRequestBatchShipment",
+  "tier": "happy",
+  "dependsOn": [
+    "signContractOrder"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "member-batches",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 2,
+    "stepRef": "member-batches#batch-one",
+    "bruFile": "10-happy-path/flow-001/002-batch-one.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.request.124bac64-0ee6-5390-a871-541288253a81",
+      "operation": ".evidence/delivery/release/paths/orders--contractId--batch-shipments.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_batch-shipment.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.124bac64-0ee6-5390-a871-541288253a81",
+      "operation": ".evidence/delivery/release/paths/batch-shipment-requests--batchShipmentRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_batch-shipment.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.batch-shipment-deadline",
+        "file": ".evidence/model/rules/rule--batch-shipment-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.124bac64-0ee6-5390-a871-541288253a81"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "124bac64-0ee6-5390-a871-541288253a81",
+    "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+    "purpose": "request",
+    "allowedRoles": [
+      "9585a5ab-7019-5067-ab54-051836b482b6"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+    ],
+    "causalPredecessors": [
+      "c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "9585a5ab-7019-5067-ab54-051836b482b6",
+      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-batch-shipment",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationBatchShipment"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-sign.bru",
+      "10-happy-path/flow-001/002-batch-one.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-sign.bru 10-happy-path/flow-001/002-batch-one.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "member-batches__neg__batch-one__auth-forbidden-role",
+        "folder": "30-derived-neg/member-batches__neg__batch-one__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/member-batches__neg__batch-one__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "member-batches__http__batch-one__route.request.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated",
+        "folder": "30-derived-neg/member-batches__http__batch-one__route.request.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.124bac64-0ee6-5390-a871-541288253a81",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/member-batches__http__batch-one__route.request.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "member-batches__neg__batch-one__input-missing-required-batch_quantity",
+        "folder": "30-derived-neg/member-batches__neg__batch-one__input-missing-required-batch_quantity",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "batch_quantity",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/member-batches__neg__batch-one__input-missing-required-batch_quantity --env test --bail)"
+      },
+      {
+        "id": "member-batches__neg__batch-one__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/member-batches__neg__batch-one__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/member-batches__neg__batch-one__input-forbidden-field-expired_at --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

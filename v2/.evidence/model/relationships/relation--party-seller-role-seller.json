@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.seller-role.seller",
+  "kind": "plays_role",
+  "sourceRef": "16ffa566-6a2c-5a01-a521-539f9fbbdbd9",
+  "targetRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+  "label": "以发货方身份履约"
+}

@@ -1,0 +1,44 @@
+{
+  "description": "会员申请先发两件。",
+  "summary": "member-batches#batch-one",
+  "value": {
+    "_embedded": {
+      "ev:batch-shipments": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+              "templated": true
+            }
+          },
+          "batch_quantity": 2,
+          "expired_at": "2026-09-02T10:00:00Z",
+          "id": "batch-shipment-request-2026-09-01100000",
+          "membership": "member",
+          "started_at": "2026-09-01T10:00:00Z"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/orders/{contractId}/batch-shipments",
+        "templated": true
+      }
+    },
+    "total": 1
+  }
+}

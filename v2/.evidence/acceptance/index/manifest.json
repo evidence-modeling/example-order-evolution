@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "3.0",
+  "paths": {
+    "workspaceIndexFile": ".evidence/INDEX.md",
+    "acceptanceDir": ".evidence/acceptance",
+    "releaseDir": ".evidence/delivery/release",
+    "openapiEntryFile": ".evidence/delivery/release/openapi.json",
+    "openapiPathsDir": ".evidence/delivery/release/paths",
+    "openapiSchemasDir": ".evidence/delivery/release/components/schemas",
+    "topologyFile": ".evidence/delivery/release/topology.json",
+    "rulesDir": ".evidence/model/rules",
+    "manifestFile": ".evidence/acceptance/index/manifest.json",
+    "triageFile": ".evidence/acceptance/index/triage.json"
+  },
+  "model": {
+    "id": "order-evolution",
+    "name": "订单履约演进",
+    "version": "2.0.0",
+    "digest": "sha256:d83565f2cf679f1aa048477e1d20e23e38059a4397beee3fd23f80db9685f9b6",
+    "mediaType": "application/hal+json"
+  },
+  "env": {
+    "host": "http://localhost:8080",
+    "environment": "test"
+  },
+  "contexts": [
+    {
+      "id": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "kind": "fulfillment",
+      "name": "商品订单",
+      "routeCount": 14
+    }
+  ],
+  "tierCounts": {
+    "smoke": 1,
+    "happy": 1,
+    "rule_counterexample": 0,
+    "derived_negative": 25
+  },
+  "contract": {
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "avoidLoadingFullFiles": [
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "requestContextHeaders": {
+      "scheme": "header",
+      "auth": [
+        "x-evidence-role",
+        "x-evidence-actor"
+      ],
+      "asOf": "x-evidence-asof"
+    },
+    "nativeOnlyChecks": [
+      "idempotency.replay",
+      "idempotency.conflict",
+      "cache.conditional_get",
+      "concurrency.singleton_race"
+    ],
+    "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "pipelineOrder": [
+      {
+        "step": 1,
+        "check": "route_match",
+        "status": 404,
+        "code": "route.missing"
+      },
+      {
+        "step": 2,
+        "check": "role_auth",
+        "status": [
+          401,
+          403
+        ],
+        "code": "role.forbidden",
+        "error": "role.forbidden"
+      },
+      {
+        "step": 3,
+        "check": "forbidden_fields",
+        "status": 422,
+        "code": "input.forbiddenField",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 4,
+        "check": "schema_validation",
+        "status": 422,
+        "code": "input.invalid",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 5,
+        "check": "parent_and_state",
+        "status": [
+          404,
+          409
+        ],
+        "codes": [
+          "resource.missing",
+          "state.conflict"
+        ]
+      },
+      {
+        "step": 6,
+        "check": "rules_and_capabilities",
+        "status": [
+          409,
+          422,
+          502,
+          503
+        ],
+        "codes": [
+          "guard.rejected",
+          "invariant.violated",
+          "derivation.failed",
+          "capability.rejected",
+          "capability.contractViolation",
+          "capability.missingProvider"
+        ]
+      }
+    ],
+    "hypermedia": {
+      "mediaType": "application/hal+json",
+      "actionContainer": "_links",
+      "curie": {
+        "name": "ev",
+        "href": "https://evidence.local/rels/{rel}",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ]
+    },
+    "backend": {
+      "immutability": "Append immutable business evidence. Record exceptions as new compensation or handoff facts, never edits to history.",
+      "instanceOwnership": "Bind the authenticated caller to the parties of the specific contract or inquiry. Verify parent-child ownership and keep causal parent instance IDs for navigation.",
+      "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
+      "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
+      "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
+      "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
+    }
+  },
+  "domainResources": {
+    "contexts": [],
+    "routes": [],
+    "seeds": []
+  },
+  "slices": [
+    {
+      "sliceKey": "confirmConfirmationBatchShipment",
+      "routeId": "route.confirm.d8461798-8d46-5c1e-a115-6852f6106d1b",
+      "method": "POST",
+      "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestBatchShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:62401eca6b72f9b65b5449df18c3faa814aa11e6adb2990bbcd4afa5553c9f32",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationBatchShipment.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationShipment",
+      "routeId": "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "method": "POST",
+      "path": "/orders/{contractId}/shipment/confirmation",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d03401d6fcf1a32faae951888cd01c9506d3507ed84e446572f1c0458416e047",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
+    },
+    {
+      "sliceKey": "requestRequestBatchShipment",
+      "routeId": "route.request.124bac64-0ee6-5390-a871-541288253a81",
+      "method": "POST",
+      "path": "/orders/{contractId}/batch-shipments",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:bc6d2131df955a671d50ae3f03fcf3493a3dfbf086262fd28e8c6320476a020d",
+      "file": ".evidence/acceptance/index/slices/requestRequestBatchShipment.json"
+    },
+    {
+      "sliceKey": "requestRequestShipment",
+      "routeId": "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "method": "POST",
+      "path": "/orders/{contractId}/shipment",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:98c79aa1cba47431de9da3aad2ba237bd931a208a2ff0e97ab8bc8a7d7ecb2a2",
+      "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
+    },
+    {
+      "sliceKey": "signContractOrder",
+      "routeId": "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "method": "POST",
+      "path": "/orders",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8f0488f38dbd705fdf721d7dd03c3c45512d97fe6975296ee01557a92e6ea53e",
+      "file": ".evidence/acceptance/index/slices/signContractOrder.json"
+    }
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "ruleCounterexamples": null,
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 confirmation.batch-shipment.batch_quantity、confirmation.batch-shipment.batch_total_minor、confirmation.shipment.shipped_quantity、request.batch-shipment.expired_at、request.shipment.expired_at、contract.order.total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ]
+}

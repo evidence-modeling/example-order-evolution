@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.whole-shipment",
+  "kind": "derivation",
+  "label": "整单发货数量等于订单件数",
+  "description": "整单发货数量等于订单件数",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "bindings": {
+    "order": {
+      "ref": "c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+    }
+  },
+  "expression": "order.quantity",
+  "resultType": "int",
+  "target": {
+    "entityRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+    "attribute": "shipped_quantity"
+  }
+}

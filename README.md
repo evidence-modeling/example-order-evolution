@@ -1,0 +1,19 @@
+# 订单演进 · Order evolution
+
+`v1/` 保留九五折计价与整单发货。`v2/` 保留原入口，新添可重复提交的分批发货申请与独立回执：会员批次按九折计价，非会员批次仍按九五折。两版模型 ID 相同，旧客户端无须提交任何新字段。
+
+在仓库根目录运行：
+
+```sh
+pnpm nx build cli
+pnpm api:setup
+pnpm evidence diff examples/workflows/order-evolution/v1 examples/workflows/order-evolution/v2 --format markdown
+node examples/workflows/order-evolution/affected-slices.mjs
+pnpm example:order-evolution:accept
+```
+
+- `pnpm example:order-evolution:diff` 是含构建和原生 `oasdiff` 设置的快捷方式。比较应显示新增分批路由，不报告破坏性变更。
+- `affected-slices.mjs` 按两个 `index/manifest.json` 中的 `sliceKey` 和 `digest` 分组，显示变更、新增、移除与它们的并集。旧签约切片的可导航动作也会变化，即使请求字段没变。
+- `accept` 会为每轮测试启动一份独立的 `v2` 内存参考服务，并调用 `evidence test`。`--gate regression --baseline-workspace examples/workflows/order-evolution/v1` 只跑基线整单路径；`--gate dod` 用同一基线运行新会员分批路径，也会重跑因新增导航而变化的旧路径。演示只选 `smoke` / `happy`，不把示例服务当作生产实现。
+
+打开两个工作区之一，按 `Cmd/Ctrl+3` 回放 `whole-shipment` 或 `member-batches`。故事报告和发布契约随各自工作区提交；用 `pnpm examples:verify` 核对两版产物。

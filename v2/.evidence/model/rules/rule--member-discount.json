@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.member-discount",
+  "kind": "derivation",
+  "label": "会员分批按九折，其他批次沿用九五折",
+  "description": "会员分批按九折，其他批次沿用九五折",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "bindings": {
+    "batch": {
+      "ref": "124bac64-0ee6-5390-a871-541288253a81"
+    },
+    "order": {
+      "ref": "c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+    }
+  },
+  "expression": "batch.batch_quantity * order.unit_price_minor * (batch.membership == \"member\" ? 90 : 95) / 100",
+  "resultType": "int",
+  "target": {
+    "entityRef": "d8461798-8d46-5c1e-a115-6852f6106d1b",
+    "attribute": "batch_total_minor"
+  }
+}

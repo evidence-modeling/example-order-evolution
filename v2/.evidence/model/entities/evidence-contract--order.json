@@ -1,0 +1,54 @@
+{
+  "type": "entity",
+  "id": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+  "category": "evidence",
+  "kind": "contract",
+  "key": "contract.order",
+  "name": "Retail Order",
+  "label": "商品订单",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "roleRefs": [
+    "9585a5ab-7019-5067-ab54-051836b482b6",
+    "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签订时间",
+      "meaning": "签订时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "quantity",
+      "label": "件数",
+      "meaning": "件数",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "unit_price_minor",
+      "label": "单价（分）",
+      "meaning": "单价（分）",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "total_minor",
+      "label": "标准折扣后总价（分）",
+      "meaning": "标准折扣后总价（分）",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.standard-discount"
+    }
+  ]
+}

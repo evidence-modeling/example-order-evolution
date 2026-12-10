@@ -1,0 +1,37 @@
+meta {
+  name: whole-shipment__neg__sign__input-forbidden-field-total_minor#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 9585a5ab-7019-5067-ab54-051836b482b6
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "quantity": 4,
+    "total_minor": "forged-value",
+    "unit_price_minor": 1000
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

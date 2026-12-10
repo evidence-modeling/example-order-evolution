@@ -1,0 +1,2584 @@
+{
+  "projection": {
+    "execution": {
+      "acceptance": {
+        "allowDrift": false,
+        "allowPending": false,
+        "asyncPoll": {
+          "intervalMs": 250,
+          "maxAttempts": 20
+        },
+        "clockHeader": "x-evidence-asof",
+        "concurrency": 4,
+        "ownership": {
+          "mode": "off",
+          "rejectionStatus": 404
+        },
+        "singletonRaceConcurrency": 1,
+        "targetHost": "http://localhost:8080",
+        "timeoutMs": 5000,
+        "verifyConditionalGet": false
+      },
+      "auth": {
+        "actorHeader": "x-evidence-actor",
+        "apiKeyHeader": "X-API-Key",
+        "publicReadContexts": [],
+        "roleHeader": "x-evidence-role",
+        "scheme": "header"
+      }
+    },
+    "flows": [
+      {
+        "domainSeeds": [],
+        "id": "whole-shipment",
+        "origin": "authored",
+        "primaryContextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "generatedId": "shipment-request-2026-09-01100000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#request",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "shipmentRequestId": "capture_2_0"
+            },
+            "ref": "whole-shipment#shipped#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-09-01T12:00:00Z",
+              "$[\"id\"]": "shipment-receipt-2026-09-01120000",
+              "$[\"shipped_quantity\"]": 4
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request",
+              "whole-shipment#shipped#discover"
+            ],
+            "generatedId": "shipment-receipt-2026-09-01120000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#shipped#discover",
+              "kind": "follow-hal",
+              "rel": "ev:confirm-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#shipped",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.requestState": "completed"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#shipped",
+              "whole-shipment#request"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#request",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "shipmentRequestId": "capture_2_0"
+            },
+            "ref": "whole-shipment#shipped#completed-whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:confirmations",
+              "ev:contract",
+              "ev:result"
+            ],
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "smoke"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "role.unauthorized",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#sign"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__sign__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "role.unauthorized",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment__neg__sign__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#sign"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__http__sign__route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "whole-shipment__http__sign__route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "quantity",
+          "rule": "input.missing_required",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#sign"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__sign__input-missing-required-quantity",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "inputs": {
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment__neg__sign__input-missing-required-quantity#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "total_minor",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#sign"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__sign__input-forbidden-field-total_minor",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "inputs": {
+              "quantity": 4,
+              "total_minor": "forged-value",
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment__neg__sign__input-forbidden-field-total_minor#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#request"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__request__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders/{contractId}/shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment__neg__request__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#request"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__http__request__route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment__http__request__route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#sign"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__http__sign__route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "whole-shipment__http__sign__route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "expired_at",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#request"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__request__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "inputs": {
+              "expired_at": "forged-value"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders/{contractId}/shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment__neg__request__input-forbidden-field-expired_at#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#request"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__http__request__route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "generatedId": "shipment-request-2026-09-01100000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#request",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "whole-shipment__http__request__route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+          "rule": "state.duplicate_singleton",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#request"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__request__state-duplicate-singleton",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "generatedId": "shipment-request-2026-09-01100000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders/{contractId}/shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment__neg__request__state-duplicate-singleton#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "9585a5ab-7019-5067-ab54-051836b482b6",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#shipped"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__shipped__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "generatedId": "shipment-request-2026-09-01100000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#request",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "shipmentRequestId": "capture_2_0"
+            },
+            "ref": "whole-shipment#shipped#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request",
+              "whole-shipment#shipped#discover"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders/{contractId}/shipment/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment__neg__shipped__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "requiresAuth": true
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#shipped"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__http__shipped__route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "generatedId": "shipment-request-2026-09-01100000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#request",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "shipmentRequestId": "capture_2_0"
+            },
+            "ref": "whole-shipment#shipped#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request",
+              "whole-shipment#shipped#discover"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#shipped#discover",
+              "kind": "follow-hal",
+              "rel": "ev:confirm-shipment"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment__http__shipped__route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "shipped_quantity",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#shipped"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__shipped__input-forbidden-field-shipped_quantity",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "generatedId": "shipment-request-2026-09-01100000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#request",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "shipmentRequestId": "capture_2_0"
+            },
+            "ref": "whole-shipment#shipped#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request",
+              "whole-shipment#shipped#discover"
+            ],
+            "inputs": {
+              "shipped_quantity": "forged-value"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders/{contractId}/shipment/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment__neg__shipped__input-forbidden-field-shipped_quantity#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "requiresAuth": true
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#shipped"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__http__shipped__route.read.e58502ac-4f19-53c8-ac1c-c9f2677da29d__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "generatedId": "shipment-request-2026-09-01100000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#request",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "shipmentRequestId": "capture_2_0"
+            },
+            "ref": "whole-shipment#shipped#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-09-01T12:00:00Z",
+              "$[\"id\"]": "shipment-receipt-2026-09-01120000",
+              "$[\"shipped_quantity\"]": 4
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request",
+              "whole-shipment#shipped#discover"
+            ],
+            "generatedId": "shipment-receipt-2026-09-01120000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#shipped#discover",
+              "kind": "follow-hal",
+              "rel": "ev:confirm-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#shipped",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#shipped"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#shipped",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "whole-shipment__http__shipped__route.read.e58502ac-4f19-53c8-ac1c-c9f2677da29d__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readConfirmationShipment",
+              "path": "/shipment-confirmations/{shipmentConfirmationId}",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+          "rule": "state.duplicate_singleton",
+          "sourceFlowId": "whole-shipment",
+          "sourceStepRef": "whole-shipment#shipped"
+        },
+        "domainSeeds": [],
+        "id": "whole-shipment__neg__shipped__state-duplicate-singleton",
+        "origin": "derived",
+        "parentFlowId": "whole-shipment",
+        "steps": [
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [],
+            "generatedId": "order-2026-09-01090000",
+            "inputs": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders"
+            },
+            "parameters": {},
+            "ref": "whole-shipment#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-shipment"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractOrder",
+              "path": "/orders",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "asOf": "2026-09-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#sign"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "generatedId": "shipment-request-2026-09-01100000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#request",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#request",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "shipmentRequestId": "capture_2_0"
+            },
+            "ref": "whole-shipment#shipped#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "responseSchemaRef": "request.shipment",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-09-01T12:00:00Z",
+              "$[\"id\"]": "shipment-receipt-2026-09-01120000",
+              "$[\"shipped_quantity\"]": 4
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request",
+              "whole-shipment#shipped#discover"
+            ],
+            "generatedId": "shipment-receipt-2026-09-01120000",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "whole-shipment#shipped#discover",
+              "kind": "follow-hal",
+              "rel": "ev:confirm-shipment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment#shipped",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.shipment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "asOf": "2026-09-01T12:00:00Z",
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "captures": {},
+            "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+            "dependencies": [
+              "whole-shipment#request",
+              "whole-shipment#shipped#discover"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/orders/{contractId}/shipment/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "whole-shipment__neg__shipped__state-duplicate-singleton#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "requiresAuth": true
+            },
+            "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      }
+    ],
+    "modelId": "order-evolution",
+    "networkCoverage": {
+      "breach": {
+        "covered": 0,
+        "ratio": 1,
+        "total": 0,
+        "uncovered": []
+      },
+      "transition": {
+        "covered": 2,
+        "ratio": 0.4,
+        "total": 5,
+        "uncovered": [
+          {
+            "id": "[\"route.read-from-c63680de-e3a5-53fb-a5ed-fc6791d94f58.45e0a669-c0d6-5cad-acd8-ccdfd85aa693\",\"ev:confirm-shipment\",\"route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d\"]",
+            "rel": "ev:confirm-shipment",
+            "sourceId": "route.read-from-c63680de-e3a5-53fb-a5ed-fc6791d94f58.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+            "targetId": "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d"
+          },
+          {
+            "id": "[\"route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58\",\"ev:request-shipment\",\"route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693\"]",
+            "rel": "ev:request-shipment",
+            "sourceId": "route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+            "targetId": "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+          },
+          {
+            "id": "[\"route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693\",\"ev:confirm-shipment\",\"route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d\"]",
+            "rel": "ev:confirm-shipment",
+            "sourceId": "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+            "targetId": "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d"
+          }
+        ]
+      }
+    },
+    "responseSchemas": {
+      "confirmation.shipment": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/shipment-confirmations/{shipmentConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-09-01T12:00:00Z",
+            "id": "shipment-receipt-2026-09-01120000",
+            "shipped_quantity": 4
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "shipped_quantity": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "发货件数",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "shipped_quantity",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "contract.order": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/orders/{contractId}",
+                "templated": true
+              }
+            },
+            "id": "order-2026-09-01090000",
+            "quantity": 4,
+            "signed_at": "2026-09-01T09:00:00Z",
+            "total_minor": 3800,
+            "unit_price_minor": 1000
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "件数"
+          },
+          "signed_at": {
+            "description": "签订时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "total_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "标准折扣后总价（分）",
+            "readOnly": true
+          },
+          "unit_price_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "单价（分）"
+          }
+        },
+        "required": [
+          "id",
+          "signed_at",
+          "quantity",
+          "unit_price_minor",
+          "total_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "request.shipment": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/shipment-requests/{shipmentRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-09-02T10:00:00Z",
+            "id": "shipment-request-2026-09-01100000",
+            "started_at": "2026-09-01T10:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "requestState": {
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "_links"
+        ],
+        "type": "object"
+      }
+    },
+    "stages": [
+      {
+        "bailOnFailure": true,
+        "tier": "smoke"
+      },
+      {
+        "bailOnFailure": false,
+        "tier": "happy"
+      },
+      {
+        "bailOnFailure": false,
+        "tier": "rule_counterexample"
+      },
+      {
+        "bailOnFailure": false,
+        "tier": "derived_negative"
+      }
+    ]
+  },
+  "version": 18
+}

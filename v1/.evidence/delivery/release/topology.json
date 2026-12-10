@@ -1,0 +1,59 @@
+{
+  "asyncSeams": [
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d"
+      ],
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "requestRouteId": "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+    }
+  ],
+  "contexts": [
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+        "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+        "e58502ac-4f19-53c8-ac1c-c9f2677da29d"
+      ],
+      "id": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "kind": "fulfillment",
+      "name": "商品订单",
+      "notes": "合同上下文：拥有独立的履约账本，异常走补偿履约而非回滚。",
+      "rootRefs": [
+        "c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+      ],
+      "routePrefixes": [
+        "/orders",
+        "/shipment-confirmations",
+        "/shipment-requests"
+      ],
+      "routes": [
+        "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+        "route.read-from-45e0a669-c0d6-5cad-acd8-ccdfd85aa693.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+        "route.read-from-c63680de-e3a5-53fb-a5ed-fc6791d94f58.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+        "route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+        "route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+        "route.read.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+        "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+        "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+      ],
+      "supplies": []
+    }
+  ],
+  "limitations": [
+    "派生属性 confirmation.shipment.shipped_quantity、request.shipment.expired_at、contract.order.total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ],
+  "links": [],
+  "modelId": "order-evolution",
+  "modelName": "订单履约演进",
+  "modelVersion": "1.0.0",
+  "schemaVersion": "15.0",
+  "variationPoints": []
+}

@@ -1,0 +1,33 @@
+meta {
+  name: whole-shipment__neg__request__auth-forbidden-role#reject
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/orders/{{capture_6_1_1}}/shipment
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 7de4e6c3-a1b2-5ee3-a760-6dbf544393f4
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

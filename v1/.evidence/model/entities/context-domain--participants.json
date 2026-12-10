@@ -1,0 +1,13 @@
+{
+  "type": "entity",
+  "id": "fbd2c6df-61b1-5534-a24d-9180b5ecf65a",
+  "category": "context",
+  "kind": "domain",
+  "key": "context.participants",
+  "name": "Retail Operations",
+  "label": "零售业务",
+  "rootRefs": [
+    "ad6c0c9a-80cd-5034-ab3a-f5e67e7b6bde",
+    "16ffa566-6a2c-5a01-a521-539f9fbbdbd9"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "type": "story",
+  "id": "member-batches",
+  "title": "会员订单分两批发货",
+  "kind": "primary",
+  "primaryContextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "tags": ["dod"],
+  "steps": [
+    {
+      "id": "sign",
+      "sequence": 1,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetActorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "activity": "签署",
+      "workObjectRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "asOf": "2026-09-01T08:00:00Z",
+      "basedOn": [],
+      "narration": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+      "values": {
+        "id": "order-2026-09-01080000",
+        "signed_at": "2026-09-01T08:00:00Z",
+        "quantity": 4,
+        "unit_price_minor": 1000,
+        "total_minor": 3800
+      }
+    },
+    {
+      "id": "batch-one",
+      "sequence": 2,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetActorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "activity": "发起",
+      "workObjectRef": "124bac64-0ee6-5390-a871-541288253a81",
+      "asOf": "2026-09-01T10:00:00Z",
+      "basedOn": ["sign"],
+      "narration": "会员申请先发两件。",
+      "values": {
+        "id": "batch-shipment-request-2026-09-01100000",
+        "started_at": "2026-09-01T10:00:00Z",
+        "expired_at": "2026-09-02T10:00:00Z",
+        "batch_quantity": 2,
+        "membership": "member"
+      }
+    },
+    {
+      "id": "sent-one",
+      "sequence": 3,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetActorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "activity": "确认",
+      "workObjectRef": "d8461798-8d46-5c1e-a115-6852f6106d1b",
+      "asOf": "2026-09-01T11:00:00Z",
+      "basedOn": ["batch-one"],
+      "narration": "发货方签发第一批回执，按九折计 1800 分。",
+      "values": {
+        "id": "batch-shipment-receipt-2026-09-01110000",
+        "confirmed_at": "2026-09-01T11:00:00Z",
+        "batch_quantity": 2,
+        "batch_total_minor": 1800
+      }
+    },
+    {
+      "id": "batch-two",
+      "sequence": 4,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetActorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "activity": "发起",
+      "workObjectRef": "124bac64-0ee6-5390-a871-541288253a81",
+      "asOf": "2026-09-02T09:00:00Z",
+      "basedOn": ["sign"],
+      "narration": "会员申请发送剩余两件。",
+      "values": {
+        "id": "batch-shipment-request-2026-09-02090000",
+        "started_at": "2026-09-02T09:00:00Z",
+        "expired_at": "2026-09-03T09:00:00Z",
+        "batch_quantity": 2,
+        "membership": "member"
+      }
+    },
+    {
+      "id": "sent-two",
+      "sequence": 5,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetActorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "activity": "确认",
+      "workObjectRef": "d8461798-8d46-5c1e-a115-6852f6106d1b",
+      "asOf": "2026-09-02T10:00:00Z",
+      "basedOn": ["batch-two"],
+      "narration": "发货方签发第二批回执，两批共四件。",
+      "values": {
+        "id": "batch-shipment-receipt-2026-09-02100000",
+        "confirmed_at": "2026-09-02T10:00:00Z",
+        "batch_quantity": 2,
+        "batch_total_minor": 1800
+      }
+    }
+  ]
+}

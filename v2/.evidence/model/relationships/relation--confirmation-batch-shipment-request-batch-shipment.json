@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.batch-shipment-request.batch-shipment",
+  "kind": "references",
+  "sourceRef": "d8461798-8d46-5c1e-a115-6852f6106d1b",
+  "targetRef": "124bac64-0ee6-5390-a871-541288253a81",
+  "label": "凭分批发货回执确认分批发货申请",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

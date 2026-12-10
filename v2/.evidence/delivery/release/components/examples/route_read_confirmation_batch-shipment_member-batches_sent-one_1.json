@@ -1,0 +1,23 @@
+{
+  "description": "发货方签发第一批回执，按九折计 1800 分。",
+  "summary": "member-batches#sent-one",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+        "templated": true
+      }
+    },
+    "batch_quantity": 2,
+    "batch_total_minor": 1800,
+    "confirmed_at": "2026-09-01T11:00:00Z",
+    "id": "batch-shipment-receipt-2026-09-01110000"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "category": "context",
+  "kind": "contract",
+  "key": "context.order",
+  "name": "Retail Order",
+  "label": "商品订单",
+  "rootRefs": ["c63680de-e3a5-53fb-a5ed-fc6791d94f58"]
+}

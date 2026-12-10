@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.shipment-deadline",
+  "kind": "derivation",
+  "label": "整单发货申请的办理时限",
+  "description": "整单发货申请的办理时限",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "bindings": {
+    "request": {
+      "ref": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+    }
+  },
+  "expression": "request.started_at + duration('24h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+    "attribute": "expired_at"
+  }
+}

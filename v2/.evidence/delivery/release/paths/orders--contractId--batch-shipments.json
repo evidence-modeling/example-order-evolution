@@ -1,0 +1,249 @@
+{
+  "get": {
+    "operationId": "ledgerRequestBatchShipment",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_ledger_request_batch-shipment_member-batches_batch-one_1": {
+                "$ref": "../components/examples/route_ledger_request_batch-shipment_member-batches_batch-one_1_df53ab3076bd.json"
+              },
+              "route_ledger_request_batch-shipment_member-batches_batch-two_2": {
+                "$ref": "../components/examples/route_ledger_request_batch-shipment_member-batches_batch-two_2_18f7302cc503.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_batch-shipmentCollection.json"
+            }
+          }
+        },
+        "description": "读取资源集合",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "读取资源集合",
+    "tags": [
+      "flow:queries"
+    ]
+  },
+  "post": {
+    "operationId": "requestRequestBatchShipment",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_batch-shipment_member-batches_batch-one_1": {
+              "$ref": "../components/examples/route_request_request_batch-shipment_member-batches_batch-one_1_c41046b78d62.json"
+            },
+            "route_request_request_batch-shipment_member-batches_batch-two_2": {
+              "$ref": "../components/examples/route_request_request_batch-shipment_member-batches_batch-two_2_5d30810d17f8.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "batch_quantity": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "本批件数"
+              },
+              "membership": {
+                "description": "会员等级",
+                "type": "string"
+              }
+            },
+            "required": [
+              "batch_quantity",
+              "membership"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_batch-shipment_member-batches_batch-one_1": {
+                "$ref": "../components/examples/route_request_request_batch-shipment_member-batches_batch-one_1_5bff51e5f4bf.json"
+              },
+              "route_request_request_batch-shipment_member-batches_batch-two_2": {
+                "$ref": "../components/examples/route_request_request_batch-shipment_member-batches_batch-two_2_f82b1112ebaf.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_batch-shipment.json"
+            }
+          }
+        },
+        "description": "发起分批发货申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "发起分批发货申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

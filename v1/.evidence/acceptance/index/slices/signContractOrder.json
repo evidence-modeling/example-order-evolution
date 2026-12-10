@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "signContractOrder",
+  "tier": "smoke",
+  "dependsOn": [],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "whole-shipment",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 1,
+    "stepRef": "whole-shipment#sign",
+    "bruFile": "00-smoke/flow-001/001-sign.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "operation": ".evidence/delivery/release/paths/orders.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_order.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "operation": ".evidence/delivery/release/paths/orders--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_order.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.standard-discount",
+        "file": ".evidence/model/rules/rule--standard-discount.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+    "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+    "purpose": "sign",
+    "allowedRoles": [
+      "9585a5ab-7019-5067-ab54-051836b482b6",
+      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "signed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "total_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "9585a5ab-7019-5067-ab54-051836b482b6",
+      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request-shipment",
+      "ev:child-shipment"
+    ],
+    "targetSlices": [
+      "requestRequestShipment"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-sign.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "whole-shipment__neg__sign__auth-forbidden-role",
+        "folder": "30-derived-neg/whole-shipment__neg__sign__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "role.unauthorized",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/whole-shipment__neg__sign__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "whole-shipment__http__sign__route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated",
+        "folder": "30-derived-neg/whole-shipment__http__sign__route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/whole-shipment__http__sign__route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "whole-shipment__neg__sign__input-missing-required-quantity",
+        "folder": "30-derived-neg/whole-shipment__neg__sign__input-missing-required-quantity",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "quantity",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/whole-shipment__neg__sign__input-missing-required-quantity --env test --bail)"
+      },
+      {
+        "id": "whole-shipment__neg__sign__input-forbidden-field-total_minor",
+        "folder": "30-derived-neg/whole-shipment__neg__sign__input-forbidden-field-total_minor",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "total_minor",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/whole-shipment__neg__sign__input-forbidden-field-total_minor --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "fm_model",
+  "schemaVersion": "12.0",
+  "id": "order-evolution",
+  "name": "订单履约演进",
+  "description": "保留标准折扣和整单发货，第二版增加会员分批发货。",
+  "version": "2.0.0",
+  "ruleLanguage": "CEL",
+  "entryContextRefs": ["21ca2a8c-5973-563b-a05e-3c2d316beeab"]
+}

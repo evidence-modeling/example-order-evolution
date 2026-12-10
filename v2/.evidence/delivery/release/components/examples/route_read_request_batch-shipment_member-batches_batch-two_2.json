@@ -1,0 +1,24 @@
+{
+  "description": "会员申请发送剩余两件。",
+  "summary": "member-batches#batch-two",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+        "templated": true
+      }
+    },
+    "batch_quantity": 2,
+    "expired_at": "2026-09-03T09:00:00Z",
+    "id": "batch-shipment-request-2026-09-02090000",
+    "membership": "member",
+    "started_at": "2026-09-02T09:00:00Z"
+  }
+}

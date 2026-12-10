@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.batch-completed",
+  "kind": "completion",
+  "label": "分批回执须在申请窗口内签发",
+  "description": "分批回执须在申请窗口内签发",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "bindings": {
+    "batch": {
+      "ref": "124bac64-0ee6-5390-a871-541288253a81"
+    },
+    "sent": {
+      "ref": "d8461798-8d46-5c1e-a115-6852f6106d1b"
+    }
+  },
+  "expression": "sent.confirmed_at >= batch.started_at && sent.confirmed_at <= batch.expired_at",
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "d8461798-8d46-5c1e-a115-6852f6106d1b",
+    "requestRef": "124bac64-0ee6-5390-a871-541288253a81"
+  }
+}

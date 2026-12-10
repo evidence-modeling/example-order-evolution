@@ -1,0 +1,33 @@
+meta {
+  name: member-batches__neg__sent-one__state-duplicate-singleton#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/batch-shipment-requests/{{capture_26_2_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 7de4e6c3-a1b2-5ee3-a760-6dbf544393f4
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

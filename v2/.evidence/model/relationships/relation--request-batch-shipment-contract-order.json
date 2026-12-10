@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.batch-shipment-contract.order",
+  "kind": "references",
+  "sourceRef": "124bac64-0ee6-5390-a871-541288253a81",
+  "targetRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+  "label": "依据上游凭证发出分批发货申请",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

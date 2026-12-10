@@ -1,0 +1,5 @@
+{
+  "description": "订货方按照订单申请整单发货。",
+  "summary": "whole-shipment#request",
+  "value": {}
+}

@@ -1,0 +1,45 @@
+{
+  "type": "entity",
+  "id": "d8461798-8d46-5c1e-a115-6852f6106d1b",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "key": "confirmation.batch-shipment",
+  "name": "Batch Shipment Receipt",
+  "label": "分批发货回执",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "responsibleRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "batch_quantity",
+      "label": "本批件数",
+      "meaning": "本批件数",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.batch-quantity"
+    },
+    {
+      "name": "batch_total_minor",
+      "label": "本批折后金额（分）",
+      "meaning": "本批折后金额（分）",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.member-discount"
+    }
+  ]
+}

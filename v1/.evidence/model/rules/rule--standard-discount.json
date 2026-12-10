@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.standard-discount",
+  "kind": "derivation",
+  "label": "标准订单按原价的百分之九十五计价",
+  "description": "标准订单按原价的百分之九十五计价",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "bindings": {
+    "order": {
+      "ref": "c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+    }
+  },
+  "expression": "order.quantity * order.unit_price_minor * 95 / 100",
+  "resultType": "int",
+  "target": {
+    "entityRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+    "attribute": "total_minor"
+  }
+}

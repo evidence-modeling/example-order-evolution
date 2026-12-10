@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.shipment-completed",
+  "kind": "completion",
+  "label": "整单发货须在申请窗口内完成",
+  "description": "整单发货须在申请窗口内完成",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "bindings": {
+    "request": {
+      "ref": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+    },
+    "shipped": {
+      "ref": "e58502ac-4f19-53c8-ac1c-c9f2677da29d"
+    }
+  },
+  "expression": "shipped.confirmed_at >= request.started_at && shipped.confirmed_at <= request.expired_at",
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+    "requestRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+  }
+}

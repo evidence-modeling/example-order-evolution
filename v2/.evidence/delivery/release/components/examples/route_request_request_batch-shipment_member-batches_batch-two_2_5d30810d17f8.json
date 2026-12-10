@@ -1,0 +1,8 @@
+{
+  "description": "会员申请发送剩余两件。",
+  "summary": "member-batches#batch-two",
+  "value": {
+    "batch_quantity": 2,
+    "membership": "member"
+  }
+}

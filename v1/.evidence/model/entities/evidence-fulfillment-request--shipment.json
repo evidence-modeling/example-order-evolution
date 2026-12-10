@@ -1,0 +1,40 @@
+{
+  "type": "entity",
+  "id": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "key": "request.shipment",
+  "name": "Shipment Request",
+  "label": "整单发货申请",
+  "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "responsibleRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+  "fulfillmentAction": "要求在窗口内一次性发齐整个订单",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.shipment-deadline"
+    }
+  ]
+}

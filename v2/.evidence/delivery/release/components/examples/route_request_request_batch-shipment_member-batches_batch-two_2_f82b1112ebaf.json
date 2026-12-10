@@ -1,0 +1,44 @@
+{
+  "description": "会员申请发送剩余两件。",
+  "summary": "member-batches#batch-two",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-batch-shipment": {
+        "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+          "name": "confirmation.batch-shipment",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/orders/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+        "name": "confirmation.batch-shipment",
+        "templated": true
+      },
+      "self": {
+        "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+        "templated": true
+      }
+    },
+    "batch_quantity": 2,
+    "expired_at": "2026-09-03T09:00:00Z",
+    "id": "batch-shipment-request-2026-09-02090000",
+    "membership": "member",
+    "started_at": "2026-09-02T09:00:00Z"
+  }
+}

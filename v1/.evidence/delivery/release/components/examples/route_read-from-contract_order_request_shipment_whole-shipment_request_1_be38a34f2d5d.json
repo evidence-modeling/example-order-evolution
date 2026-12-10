@@ -1,0 +1,42 @@
+{
+  "description": "订货方按照订单申请整单发货。",
+  "summary": "whole-shipment#request",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-shipment": {
+        "href": "/orders/{contractId}/shipment/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/orders/{contractId}/shipment/confirmation",
+          "name": "confirmation.shipment",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/orders/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/shipment-confirmations/{shipmentConfirmationId}",
+        "name": "confirmation.shipment",
+        "templated": true
+      },
+      "self": {
+        "href": "/shipment-requests/{shipmentRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-09-02T10:00:00Z",
+    "id": "shipment-request-2026-09-01100000",
+    "started_at": "2026-09-01T10:00:00Z"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "id": "ad6c0c9a-80cd-5034-ab3a-f5e67e7b6bde",
+  "category": "participant",
+  "kind": "party",
+  "key": "party.buyer",
+  "name": "Retail Customer",
+  "label": "零售客户",
+  "contextRef": "fbd2c6df-61b1-5534-a24d-9180b5ecf65a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "编号",
+      "meaning": "编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "名称",
+      "meaning": "名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

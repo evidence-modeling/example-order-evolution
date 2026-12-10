@@ -1,0 +1,5814 @@
+{
+  "arazzo": "1.1.0",
+  "info": {
+    "title": "order-evolution — HTTP acceptance",
+    "version": "1.0.0",
+    "description": "Operation-based workflow. Live affordance discovery and specialized Evidence checks are described by x-evidence extensions."
+  },
+  "sourceDescriptions": [
+    {
+      "name": "api",
+      "url": "../delivery/release/openapi.json",
+      "type": "openapi"
+    }
+  ],
+  "workflows": [
+    {
+      "workflowId": "flow-1",
+      "summary": "whole-shipment",
+      "x-evidence-origin": "authored",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment#request",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "whole-shipment#shipped#discover",
+          "operationId": "readRequestShipment",
+          "parameters": [
+            {
+              "name": "shipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#request",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "whole-shipment#shipped",
+          "operationId": "confirmConfirmationShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/confirmed_at == \"2026-09-01T12:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/shipped_quantity == 4"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#shipped#discover",
+            "rel": "ev:confirm-shipment",
+            "fromStepId": "step-3"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-09-01T12:00:00Z",
+              "$[\"id\"]": "shipment-receipt-2026-09-01120000",
+              "$[\"shipped_quantity\"]": 4
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "generatedId": "shipment-receipt-2026-09-01120000"
+          }
+        },
+        {
+          "stepId": "step-5",
+          "description": "whole-shipment#shipped#completed-whole-shipment#request",
+          "operationId": "readRequestShipment",
+          "parameters": [
+            {
+              "name": "shipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-4",
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"completed\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#request",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "completed"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:confirmations",
+              "ev:contract",
+              "ev:result"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-2",
+      "summary": "member-batches",
+      "x-evidence-origin": "authored",
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches#batch-one",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/membership == \"member\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "batch-shipment-request-2026-09-01100000",
+              "$[\"membership\"]": "member",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "batch-shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "member-batches#sent-one#discover",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-one",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "member-batches#sent-one",
+          "operationId": "confirmConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/batch_total_minor == 1800"
+            },
+            {
+              "condition": "$response.body#/confirmed_at == \"2026-09-01T11:00:00Z\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sent-one#discover",
+            "rel": "ev:confirm-batch-shipment",
+            "fromStepId": "step-3"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"batch_total_minor\"]": 1800,
+              "$[\"confirmed_at\"]": "2026-09-01T11:00:00Z",
+              "$[\"id\"]": "batch-shipment-receipt-2026-09-01110000"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "generatedId": "batch-shipment-receipt-2026-09-01110000"
+          }
+        },
+        {
+          "stepId": "step-5",
+          "description": "member-batches#sent-one#completed-member-batches#batch-one",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-4",
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"completed\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-one",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "completed"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:confirmations",
+              "ev:contract",
+              "ev:result"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-6",
+          "description": "member-batches#batch-two",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-02T09:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-03T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/membership == \"member\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-02T09:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_6_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"expired_at\"]": "2026-09-03T09:00:00Z",
+              "$[\"id\"]": "batch-shipment-request-2026-09-02090000",
+              "$[\"membership\"]": "member",
+              "$[\"started_at\"]": "2026-09-02T09:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "batch-shipment-request-2026-09-02090000"
+          }
+        },
+        {
+          "stepId": "step-7",
+          "description": "member-batches#sent-two#discover",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-6.outputs.capture_6_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-02T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-6"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-two",
+            "fromStepId": "step-6"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-8",
+          "description": "member-batches#sent-two",
+          "operationId": "confirmConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-6.outputs.capture_6_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-02T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-6",
+            "step-7"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/batch_total_minor == 1800"
+            },
+            {
+              "condition": "$response.body#/confirmed_at == \"2026-09-02T10:00:00Z\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sent-two#discover",
+            "rel": "ev:confirm-batch-shipment",
+            "fromStepId": "step-7"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"batch_total_minor\"]": 1800,
+              "$[\"confirmed_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "batch-shipment-receipt-2026-09-02100000"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "generatedId": "batch-shipment-receipt-2026-09-02100000"
+          }
+        },
+        {
+          "stepId": "step-9",
+          "description": "member-batches#sent-two#completed-member-batches#batch-two",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-6.outputs.capture_6_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-02T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-8",
+            "step-6"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"completed\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-two",
+            "fromStepId": "step-6"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "completed"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:confirmations",
+              "ev:contract",
+              "ev:result"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-3",
+      "summary": "whole-shipment__neg__sign__auth-forbidden-role",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.forbidden_role",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "distinguishingKey": "role.unauthorized"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment__neg__sign__auth-forbidden-role#reject",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "role.unauthorized"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 403"
+            },
+            {
+              "condition": "$response.body#/code == \"role.forbidden\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "role.unauthorized"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-4",
+      "summary": "whole-shipment__http__sign__route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "distinguishingKey": "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment__http__sign__route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated#check",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-5",
+      "summary": "whole-shipment__neg__sign__input-missing-required-quantity",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "input.missing_required",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "distinguishingKey": "quantity"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment__neg__sign__input-missing-required-quantity#reject",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 422"
+            },
+            {
+              "condition": "$response.body#/code == \"input.invalid\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-6",
+      "summary": "whole-shipment__neg__sign__input-forbidden-field-total_minor",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "input.forbidden_field",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "distinguishingKey": "total_minor"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment__neg__sign__input-forbidden-field-total_minor#reject",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "total_minor": "forged-value",
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 422"
+            },
+            {
+              "condition": "$response.body#/code == \"input.forbiddenField\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-7",
+      "summary": "member-batches__neg__batch-one__auth-forbidden-role",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.forbidden_role",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "distinguishingKey": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches__neg__batch-one__auth-forbidden-role#reject",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 403"
+            },
+            {
+              "condition": "$response.body#/code == \"role.forbidden\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/batch-shipments"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-8",
+      "summary": "whole-shipment__neg__request__auth-forbidden-role",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.forbidden_role",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#request",
+        "distinguishingKey": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment__neg__request__auth-forbidden-role#reject",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 403"
+            },
+            {
+              "condition": "$response.body#/code == \"role.forbidden\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/shipment"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-9",
+      "summary": "member-batches__http__batch-one__route.request.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "distinguishingKey": "route.request.124bac64-0ee6-5390-a871-541288253a81"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches__http__batch-one__route.request.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated#check",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-10",
+      "summary": "whole-shipment__http__request__route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#request",
+        "distinguishingKey": "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment__http__request__route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693__auth-unauthenticated#check",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-11",
+      "summary": "whole-shipment__http__sign__route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#sign",
+        "distinguishingKey": "route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment__http__sign__route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58__auth-unauthenticated#check",
+          "operationId": "readContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#sign",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-12",
+      "summary": "member-batches__neg__batch-one__input-missing-required-batch_quantity",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "input.missing_required",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "distinguishingKey": "batch_quantity"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches__neg__batch-one__input-missing-required-batch_quantity#reject",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 422"
+            },
+            {
+              "condition": "$response.body#/code == \"input.invalid\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/batch-shipments"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-13",
+      "summary": "member-batches__neg__batch-one__input-forbidden-field-expired_at",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "input.forbidden_field",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "distinguishingKey": "expired_at"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches__neg__batch-one__input-forbidden-field-expired_at#reject",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "expired_at": "forged-value",
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 422"
+            },
+            {
+              "condition": "$response.body#/code == \"input.forbiddenField\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/batch-shipments"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-14",
+      "summary": "whole-shipment__neg__request__input-forbidden-field-expired_at",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "input.forbidden_field",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#request",
+        "distinguishingKey": "expired_at"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment__neg__request__input-forbidden-field-expired_at#reject",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "expired_at": "forged-value"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 422"
+            },
+            {
+              "condition": "$response.body#/code == \"input.forbiddenField\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/shipment"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-15",
+      "summary": "member-batches__http__batch-one__route.read.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "distinguishingKey": "route.read.124bac64-0ee6-5390-a871-541288253a81"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches#batch-one",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/membership == \"member\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "batch-shipment-request-2026-09-01100000",
+              "$[\"membership\"]": "member",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "batch-shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "member-batches__http__batch-one__route.read.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated#check",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-one",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-16",
+      "summary": "whole-shipment__http__request__route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#request",
+        "distinguishingKey": "route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment#request",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "whole-shipment__http__request__route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693__auth-unauthenticated#check",
+          "operationId": "readRequestShipment",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#request",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-17",
+      "summary": "whole-shipment__neg__request__state-duplicate-singleton",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "state.duplicate_singleton",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#request",
+        "distinguishingKey": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment#request",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "whole-shipment__neg__request__state-duplicate-singleton#reject",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 409"
+            },
+            {
+              "condition": "$response.body#/code == \"state.conflict\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/shipment"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-18",
+      "summary": "member-batches__neg__sent-one__auth-forbidden-role",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.forbidden_role",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#sent-one",
+        "distinguishingKey": "9585a5ab-7019-5067-ab54-051836b482b6"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches#batch-one",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/membership == \"member\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "batch-shipment-request-2026-09-01100000",
+              "$[\"membership\"]": "member",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "batch-shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "member-batches#sent-one#discover",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-one",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "member-batches__neg__sent-one__auth-forbidden-role#reject",
+          "operationId": "confirmConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 403"
+            },
+            {
+              "condition": "$response.body#/code == \"role.forbidden\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-19",
+      "summary": "whole-shipment__neg__shipped__auth-forbidden-role",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.forbidden_role",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#shipped",
+        "distinguishingKey": "9585a5ab-7019-5067-ab54-051836b482b6"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment#request",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "whole-shipment#shipped#discover",
+          "operationId": "readRequestShipment",
+          "parameters": [
+            {
+              "name": "shipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#request",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "whole-shipment__neg__shipped__auth-forbidden-role#reject",
+          "operationId": "confirmConfirmationShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 403"
+            },
+            {
+              "condition": "$response.body#/code == \"role.forbidden\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/shipment/confirmation"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-20",
+      "summary": "member-batches__http__sent-one__route.confirm.d8461798-8d46-5c1e-a115-6852f6106d1b__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#sent-one",
+        "distinguishingKey": "route.confirm.d8461798-8d46-5c1e-a115-6852f6106d1b"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches#batch-one",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/membership == \"member\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "batch-shipment-request-2026-09-01100000",
+              "$[\"membership\"]": "member",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "batch-shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "member-batches#sent-one#discover",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-one",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "member-batches__http__sent-one__route.confirm.d8461798-8d46-5c1e-a115-6852f6106d1b__auth-unauthenticated#check",
+          "operationId": "confirmConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sent-one#discover",
+            "rel": "ev:confirm-batch-shipment",
+            "fromStepId": "step-3"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-21",
+      "summary": "whole-shipment__http__shipped__route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#shipped",
+        "distinguishingKey": "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment#request",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "whole-shipment#shipped#discover",
+          "operationId": "readRequestShipment",
+          "parameters": [
+            {
+              "name": "shipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#request",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "whole-shipment__http__shipped__route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d__auth-unauthenticated#check",
+          "operationId": "confirmConfirmationShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#shipped#discover",
+            "rel": "ev:confirm-shipment",
+            "fromStepId": "step-3"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-22",
+      "summary": "member-batches__neg__sent-one__input-forbidden-field-batch_quantity",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "input.forbidden_field",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#sent-one",
+        "distinguishingKey": "batch_quantity"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches#batch-one",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/membership == \"member\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "batch-shipment-request-2026-09-01100000",
+              "$[\"membership\"]": "member",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "batch-shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "member-batches#sent-one#discover",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-one",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "member-batches__neg__sent-one__input-forbidden-field-batch_quantity#reject",
+          "operationId": "confirmConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": "forged-value"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 422"
+            },
+            {
+              "condition": "$response.body#/code == \"input.forbiddenField\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-23",
+      "summary": "whole-shipment__neg__shipped__input-forbidden-field-shipped_quantity",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "input.forbidden_field",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#shipped",
+        "distinguishingKey": "shipped_quantity"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment#request",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "whole-shipment#shipped#discover",
+          "operationId": "readRequestShipment",
+          "parameters": [
+            {
+              "name": "shipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#request",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "whole-shipment__neg__shipped__input-forbidden-field-shipped_quantity#reject",
+          "operationId": "confirmConfirmationShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "shipped_quantity": "forged-value"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 422"
+            },
+            {
+              "condition": "$response.body#/code == \"input.forbiddenField\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/shipment/confirmation"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-24",
+      "summary": "member-batches__http__sent-one__route.read.d8461798-8d46-5c1e-a115-6852f6106d1b__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#sent-one",
+        "distinguishingKey": "route.read.d8461798-8d46-5c1e-a115-6852f6106d1b"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches#batch-one",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/membership == \"member\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "batch-shipment-request-2026-09-01100000",
+              "$[\"membership\"]": "member",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "batch-shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "member-batches#sent-one#discover",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-one",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "member-batches#sent-one",
+          "operationId": "confirmConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/batch_total_minor == 1800"
+            },
+            {
+              "condition": "$response.body#/confirmed_at == \"2026-09-01T11:00:00Z\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sent-one#discover",
+            "rel": "ev:confirm-batch-shipment",
+            "fromStepId": "step-3"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"batch_total_minor\"]": 1800,
+              "$[\"confirmed_at\"]": "2026-09-01T11:00:00Z",
+              "$[\"id\"]": "batch-shipment-receipt-2026-09-01110000"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "generatedId": "batch-shipment-receipt-2026-09-01110000"
+          }
+        },
+        {
+          "stepId": "step-5",
+          "description": "member-batches__http__sent-one__route.read.d8461798-8d46-5c1e-a115-6852f6106d1b__auth-unauthenticated#check",
+          "operationId": "readConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-4"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#sent-one",
+            "fromStepId": "step-4"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-25",
+      "summary": "whole-shipment__http__shipped__route.read.e58502ac-4f19-53c8-ac1c-c9f2677da29d__auth-unauthenticated",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "auth.unauthenticated",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#shipped",
+        "distinguishingKey": "route.read.e58502ac-4f19-53c8-ac1c-c9f2677da29d"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment#request",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "whole-shipment#shipped#discover",
+          "operationId": "readRequestShipment",
+          "parameters": [
+            {
+              "name": "shipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#request",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "whole-shipment#shipped",
+          "operationId": "confirmConfirmationShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/confirmed_at == \"2026-09-01T12:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/shipped_quantity == 4"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#shipped#discover",
+            "rel": "ev:confirm-shipment",
+            "fromStepId": "step-3"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-09-01T12:00:00Z",
+              "$[\"id\"]": "shipment-receipt-2026-09-01120000",
+              "$[\"shipped_quantity\"]": 4
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "generatedId": "shipment-receipt-2026-09-01120000"
+          }
+        },
+        {
+          "stepId": "step-5",
+          "description": "whole-shipment__http__shipped__route.read.e58502ac-4f19-53c8-ac1c-c9f2677da29d__auth-unauthenticated#check",
+          "operationId": "readConfirmationShipment",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-4"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 401"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#shipped",
+            "fromStepId": "step-4"
+          },
+          "x-evidence-checks": {
+            "assertions": {},
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "omitAuth": true
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-26",
+      "summary": "member-batches__neg__sent-one__state-duplicate-singleton",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "state.duplicate_singleton",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#sent-one",
+        "distinguishingKey": "d8461798-8d46-5c1e-a115-6852f6106d1b"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "member-batches#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T08:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T08:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01080000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T08:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01080000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "member-batches#batch-one",
+          "operationId": "requestRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "batch_quantity": 2,
+              "membership": "member"
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/membership == \"member\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sign",
+            "rel": "ev:request-batch-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "batch-shipment-request-2026-09-01100000",
+              "$[\"membership\"]": "member",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "batch-shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "member-batches#sent-one#discover",
+          "operationId": "readRequestBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "member-batches#batch-one",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-batch-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "member-batches#sent-one",
+          "operationId": "confirmConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/batch_quantity == 2"
+            },
+            {
+              "condition": "$response.body#/batch_total_minor == 1800"
+            },
+            {
+              "condition": "$response.body#/confirmed_at == \"2026-09-01T11:00:00Z\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "member-batches#sent-one#discover",
+            "rel": "ev:confirm-batch-shipment",
+            "fromStepId": "step-3"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"batch_quantity\"]": 2,
+              "$[\"batch_total_minor\"]": 1800,
+              "$[\"confirmed_at\"]": "2026-09-01T11:00:00Z",
+              "$[\"id\"]": "batch-shipment-receipt-2026-09-01110000"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "generatedId": "batch-shipment-receipt-2026-09-01110000"
+          }
+        },
+        {
+          "stepId": "step-5",
+          "description": "member-batches__neg__sent-one__state-duplicate-singleton#reject",
+          "operationId": "confirmConfirmationBatchShipment",
+          "parameters": [
+            {
+              "name": "batchShipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T11:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 409"
+            },
+            {
+              "condition": "$response.body#/code == \"state.conflict\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        }
+      ]
+    },
+    {
+      "workflowId": "flow-27",
+      "summary": "whole-shipment__neg__shipped__state-duplicate-singleton",
+      "x-evidence-origin": "derived",
+      "x-evidence-derivation": {
+        "rule": "state.duplicate_singleton",
+        "sourceFlowId": "whole-shipment",
+        "sourceStepRef": "whole-shipment#shipped",
+        "distinguishingKey": "e58502ac-4f19-53c8-ac1c-c9f2677da29d"
+      },
+      "steps": [
+        {
+          "stepId": "step-1",
+          "description": "whole-shipment#sign",
+          "operationId": "signContractOrder",
+          "parameters": [
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T09:00:00Z"
+            }
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {
+              "quantity": 4,
+              "unit_price_minor": 1000
+            }
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/quantity == 4"
+            },
+            {
+              "condition": "$response.body#/signed_at == \"2026-09-01T09:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/total_minor == 3800"
+            },
+            {
+              "condition": "$response.body#/unit_price_minor == 1000"
+            }
+          ],
+          "outputs": {
+            "capture_1_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"id\"]": "order-2026-09-01090000",
+              "$[\"quantity\"]": 4,
+              "$[\"signed_at\"]": "2026-09-01T09:00:00Z",
+              "$[\"total_minor\"]": 3800,
+              "$[\"unit_price_minor\"]": 1000
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:child-batch-shipments",
+              "ev:request-batch-shipment",
+              "ev:request-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "order-2026-09-01090000"
+          }
+        },
+        {
+          "stepId": "step-2",
+          "description": "whole-shipment#request",
+          "operationId": "requestRequestShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "9585a5ab-7019-5067-ab54-051836b482b6"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T10:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-1"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/expired_at == \"2026-09-02T10:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/started_at == \"2026-09-01T10:00:00Z\""
+            }
+          ],
+          "outputs": {
+            "capture_2_0": "$response.body#/id"
+          },
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#sign",
+            "rel": "ev:request-shipment",
+            "fromStepId": "step-1"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"expired_at\"]": "2026-09-02T10:00:00Z",
+              "$[\"id\"]": "shipment-request-2026-09-01100000",
+              "$[\"started_at\"]": "2026-09-01T10:00:00Z"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract"
+            ],
+            "forbiddenLinkRels": [
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+            "generatedId": "shipment-request-2026-09-01100000"
+          }
+        },
+        {
+          "stepId": "step-3",
+          "description": "whole-shipment#shipped#discover",
+          "operationId": "readRequestShipment",
+          "parameters": [
+            {
+              "name": "shipmentRequestId",
+              "in": "path",
+              "value": "$steps.step-2.outputs.capture_2_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2"
+          ],
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 200"
+            },
+            {
+              "condition": "$response.body#/requestState == \"open\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-location",
+            "fromStepRef": "whole-shipment#request",
+            "fromStepId": "step-2"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.requestState": "open"
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:confirm-shipment"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        },
+        {
+          "stepId": "step-4",
+          "description": "whole-shipment#shipped",
+          "operationId": "confirmConfirmationShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 201"
+            },
+            {
+              "condition": "$response.body#/confirmed_at == \"2026-09-01T12:00:00Z\""
+            },
+            {
+              "condition": "$response.body#/shipped_quantity == 4"
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "follow-hal",
+            "fromStepRef": "whole-shipment#shipped#discover",
+            "rel": "ev:confirm-shipment",
+            "fromStepId": "step-3"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-09-01T12:00:00Z",
+              "$[\"id\"]": "shipment-receipt-2026-09-01120000",
+              "$[\"shipped_quantity\"]": 4
+            },
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:contract",
+              "ev:request"
+            ],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+            "generatedId": "shipment-receipt-2026-09-01120000"
+          }
+        },
+        {
+          "stepId": "step-5",
+          "description": "whole-shipment__neg__shipped__state-duplicate-singleton#reject",
+          "operationId": "confirmConfirmationShipment",
+          "parameters": [
+            {
+              "name": "contractId",
+              "in": "path",
+              "value": "$steps.step-1.outputs.capture_1_0"
+            },
+            {
+              "name": "Accept",
+              "in": "header",
+              "value": "application/hal+json"
+            },
+            {
+              "name": "x-evidence-role",
+              "in": "header",
+              "value": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+            },
+            {
+              "name": "x-evidence-asof",
+              "in": "header",
+              "value": "2026-09-01T12:00:00Z"
+            }
+          ],
+          "dependsOn": [
+            "step-2",
+            "step-3"
+          ],
+          "requestBody": {
+            "contentType": "application/json",
+            "payload": {}
+          },
+          "successCriteria": [
+            {
+              "condition": "$statusCode == 409"
+            },
+            {
+              "condition": "$response.body#/code == \"state.conflict\""
+            }
+          ],
+          "x-evidence-navigation": {
+            "kind": "entry",
+            "path": "/orders/{contractId}/shipment/confirmation"
+          },
+          "x-evidence-checks": {
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "requiredLinkRels": [],
+            "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+          }
+        }
+      ]
+    }
+  ]
+}
