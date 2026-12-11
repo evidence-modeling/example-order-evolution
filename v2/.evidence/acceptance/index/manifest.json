@@ -16,7 +16,7 @@
     "id": "order-evolution",
     "name": "订单履约演进",
     "version": "2.0.0",
-    "digest": "sha256:d83565f2cf679f1aa048477e1d20e23e38059a4397beee3fd23f80db9685f9b6",
+    "digest": "sha256:d8bb397c27c86d60bb32d682ef1b9c572bd5b2836dbd2d62aa3eee02466cfeb2",
     "mediaType": "application/hal+json"
   },
   "env": {

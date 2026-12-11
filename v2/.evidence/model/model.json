@@ -1,6 +1,6 @@
 {
   "type": "fm_model",
-  "schemaVersion": "12.0",
+  "schemaVersion": "13.0",
   "id": "order-evolution",
   "name": "订单履约演进",
   "description": "保留标准折扣和整单发货，第二版增加会员分批发货。",

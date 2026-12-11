@@ -2141,26 +2141,6 @@
           }
         },
         "description": "读取资源详情",
-        "examples": [
-          {
-            "_links": {
-              "curies": [
-                {
-                  "href": "https://evidence.local/rels/{rel}",
-                  "name": "ev",
-                  "templated": true
-                }
-              ],
-              "self": {
-                "href": "/shipment-confirmations/{shipmentConfirmationId}",
-                "templated": true
-              }
-            },
-            "confirmed_at": "2026-09-01T12:00:00Z",
-            "id": "shipment-receipt-2026-09-01120000",
-            "shipped_quantity": 4
-          }
-        ],
         "properties": {
           "_links": {
             "$ref": "#/components/schemas/HALLinks"
@@ -2305,28 +2285,6 @@
           }
         },
         "description": "读取资源详情",
-        "examples": [
-          {
-            "_links": {
-              "curies": [
-                {
-                  "href": "https://evidence.local/rels/{rel}",
-                  "name": "ev",
-                  "templated": true
-                }
-              ],
-              "self": {
-                "href": "/orders/{contractId}",
-                "templated": true
-              }
-            },
-            "id": "order-2026-09-01090000",
-            "quantity": 4,
-            "signed_at": "2026-09-01T09:00:00Z",
-            "total_minor": 3800,
-            "unit_price_minor": 1000
-          }
-        ],
         "properties": {
           "_links": {
             "$ref": "#/components/schemas/HALLinks"
@@ -2501,26 +2459,6 @@
           }
         },
         "description": "读取资源详情",
-        "examples": [
-          {
-            "_links": {
-              "curies": [
-                {
-                  "href": "https://evidence.local/rels/{rel}",
-                  "name": "ev",
-                  "templated": true
-                }
-              ],
-              "self": {
-                "href": "/shipment-requests/{shipmentRequestId}",
-                "templated": true
-              }
-            },
-            "expired_at": "2026-09-02T10:00:00Z",
-            "id": "shipment-request-2026-09-01100000",
-            "started_at": "2026-09-01T10:00:00Z"
-          }
-        ],
         "properties": {
           "_links": {
             "$ref": "#/components/schemas/HALLinks"
