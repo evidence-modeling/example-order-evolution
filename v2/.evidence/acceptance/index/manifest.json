@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
@@ -15,8 +14,7 @@
   "model": {
     "id": "order-evolution",
     "name": "订单履约演进",
-    "version": "2.0.0",
-    "digest": "sha256:d8bb397c27c86d60bb32d682ef1b9c572bd5b2836dbd2d62aa3eee02466cfeb2",
+    "digest": "sha256:51b65991a2e8c4a78fb3cb838ae789157328295a89336ef16c7030b29f22a54b",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -165,7 +163,7 @@
         "requestRequestBatchShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:62401eca6b72f9b65b5449df18c3faa814aa11e6adb2990bbcd4afa5553c9f32",
+      "digest": "sha256:589a4bd27740130737673fcbca23489f31075aef9bfa91aa98b9d6612fea1e42",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationBatchShipment.json"
     },
     {
@@ -179,7 +177,7 @@
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d03401d6fcf1a32faae951888cd01c9506d3507ed84e446572f1c0458416e047",
+      "digest": "sha256:030dc19219fd054c3f6beaf790aeb1e957be471668b74323030ad9bc27aa3574",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
     },
     {
@@ -193,7 +191,7 @@
         "signContractOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bc6d2131df955a671d50ae3f03fcf3493a3dfbf086262fd28e8c6320476a020d",
+      "digest": "sha256:7479aec9f6071d2bdf58cfead6554a1b3c5fc6c51dcca59aa00210598ce1a0af",
       "file": ".evidence/acceptance/index/slices/requestRequestBatchShipment.json"
     },
     {
@@ -207,7 +205,7 @@
         "signContractOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:98c79aa1cba47431de9da3aad2ba237bd931a208a2ff0e97ab8bc8a7d7ecb2a2",
+      "digest": "sha256:e6a68c960e8cb8d2740b59bcef13968e54baacafc9933fd45232d9eca5702aea",
       "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
     },
     {
@@ -219,7 +217,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8f0488f38dbd705fdf721d7dd03c3c45512d97fe6975296ee01557a92e6ea53e",
+      "digest": "sha256:2edc82d45b055298994c8fe37d12ae3bd0b62ed970939126c905ba6f72bfba27",
       "file": ".evidence/acceptance/index/slices/signContractOrder.json"
     }
   ],

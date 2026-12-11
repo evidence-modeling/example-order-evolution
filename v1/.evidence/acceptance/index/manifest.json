@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
@@ -15,8 +14,7 @@
   "model": {
     "id": "order-evolution",
     "name": "订单履约演进",
-    "version": "1.0.0",
-    "digest": "sha256:0ef1d7664c55fc1630eb608a88559ba7ef6b33afe0f68671dbf2ffb16d3990c4",
+    "digest": "sha256:67d4f614db683dc06ab326b0cbb5c5ec53698e0722c64e31ed980eef00a273cb",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -165,7 +163,7 @@
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a42ffa468319c6be9ca305de8d30222936eb255968eea61114eb6b18414df8e7",
+      "digest": "sha256:1e4ec4e77cc912508590ee6f45bea97a5e4d73c688b8c22f0052319c1c36ccca",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
     },
     {
@@ -179,7 +177,7 @@
         "signContractOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7c49d9ce30d57dfdbf339708fa8dc94487a910df7b0baf83c9125118aa3c22a5",
+      "digest": "sha256:01e6c3c4e836e868dbc7e9a83722061960bb989c8843c7b7a12602bd9db06fe1",
       "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
     },
     {
@@ -191,7 +189,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f7f118a93c775d19718fd4e49a04211337b7c6b81624817623b9f24ba63132a9",
+      "digest": "sha256:5d28d279f34af107429201098ae534a22797877b618f33dca3c5a2ecef00e77a",
       "file": ".evidence/acceptance/index/slices/signContractOrder.json"
     }
   ],

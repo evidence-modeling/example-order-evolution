@@ -67,11 +67,11 @@
   "bruno.json": "eada9925259cf3e21969a66e6eb3878e2cc4d035551c4667a44e99a92177fd45",
   "collection.bru": "54fd929464cc4e4f6107a7c8f412c40791b6b6291ddb700cc71649249d92b9b2",
   "environments/test.bru": "48a042d55c978c1fd665ed4c0ac102839ffd8f5d3086034f2057166bf18827aa",
-  "evidence-acceptance.json": "3891551f89461444134c6a815a72cc650afddd872ff15922698dde71abb75ba5",
+  "evidence-acceptance.json": "4e4052b150df5f4a0c0a341228adf3cd8abb48f47ac48f85ba7e9f9ce57e750c",
   "evidence.arazzo.json": "299a17691b10627dc6af107cd9b38b0ade5082e93796bbc4ddc058b61abb751c",
-  "index/manifest.json": "6b570ae3cb140a6ab8d5768cd3226909930995b59de5eebfada78e4e5876831c",
-  "index/slices/confirmConfirmationShipment.json": "c5a5e36831a658557b64d3d3fa7587a7381ea00d3600d35164e800266336882f",
-  "index/slices/requestRequestShipment.json": "dbb9b91b24afdce3cf899639a1211e5a87b7bc9f7514282e98162596af81e815",
-  "index/slices/signContractOrder.json": "bba747d1c5abfc176cd9cec5f6e69f7826a5475f433a5e351a84273faaba085b",
-  "index/triage.json": "1282947ca762e387b3ae9b3051eb4eae7d4a0e25334f2737d918725d247c2fdb"
+  "index/manifest.json": "faca0253cca1b625086f8f95c355ef09cd010d0f7e99c77ee43d6729e5a73428",
+  "index/slices/confirmConfirmationShipment.json": "0e1bd1b3298e57583d377842c2b8dea51e3d4e90778f54ba61c994e7b3bcb40b",
+  "index/slices/requestRequestShipment.json": "b847ec19c47eabc9fa7b090e77d1268c0cc60695b2519343f918108be9750b37",
+  "index/slices/signContractOrder.json": "6a065afcbaa44e28f039de9217b0651cdaa8b6ba026103979ec5d5787c6ce4a8",
+  "index/triage.json": "c63d6e9437dd7e1396f2086f6201af58d0ca3efd00eb8aab0731a3f834a29bc1"
 }

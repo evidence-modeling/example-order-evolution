@@ -76,7 +76,5 @@
   "links": [],
   "modelId": "order-evolution",
   "modelName": "订单履约演进",
-  "modelVersion": "2.0.0",
-  "schemaVersion": "15.0",
   "variationPoints": []
 }
