@@ -228,12 +228,12 @@
             "properties": {
               "batch_quantity": {
                 "description": "本批件数",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "本批件数",
                 "type": "integer"
               },
               "membership": {
                 "description": "会员等级",
+                "title": "会员等级",
                 "type": "string"
               }
             },

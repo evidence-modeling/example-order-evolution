@@ -24,7 +24,6 @@
           "batch_quantity": 2,
           "expired_at": "2026-09-03T09:00:00Z",
           "id": "batch-shipment-request-2026-09-02090000",
-          "membership": "member",
           "started_at": "2026-09-02T09:00:00Z"
         }
       ]

@@ -53,27 +53,27 @@
     },
     "batch_quantity": {
       "description": "本批件数",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "本批件数",
       "type": "integer"
     },
     "batch_total_minor": {
       "description": "本批折后金额（分）",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "本批折后金额（分）",
       "type": "integer"
     },
     "confirmed_at": {
       "description": "确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "确认时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     }
   },

@@ -10,6 +10,8 @@
 
 ## 商品订单
 
+<a id="story-member-batches"></a>
+
 ### 会员订单分两批发货
 
 **业务目标**：逐步核对会员订单分两批发货中的单据流转、经办责任与履约依据。
@@ -17,6 +19,8 @@
 #### 1. 订货方签署《商品订单》
 
 2026年9月1日 08:00 UTC · 订货方（零售客户） → 发货方（零售商）
+
+[`signContractOrder`](../delivery/release/paths/orders.json#/post) · `ev:sign-order`
 
 订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。
 
@@ -32,6 +36,8 @@
 #### 2. 订货方发起《分批发货申请》
 
 2026年9月1日 10:00 UTC · 订货方（零售客户） → 发货方（零售商）
+
+[`requestRequestBatchShipment`](../delivery/release/paths/orders--contractId--batch-shipments.json#/post) · `ev:request-batch-shipment`
 
 - **承接第 1 步**：订货方签署《商品订单》
 
@@ -50,6 +56,8 @@
 
 2026年9月1日 11:00 UTC · 发货方（零售商） → 订货方（零售客户）
 
+[`confirmConfirmationBatchShipment`](../delivery/release/paths/batch-shipment-requests--batchShipmentRequestId--confirmation.json#/post) · `ev:confirm-batch-shipment`
+
 - **承接第 2 步**：订货方发起《分批发货申请》
 
 发货方签发第一批回执，按九折计 1800 分。
@@ -63,6 +71,8 @@
 #### 4. 订货方发起《分批发货申请》
 
 2026年9月2日 09:00 UTC · 订货方（零售客户） → 发货方（零售商）
+
+[`requestRequestBatchShipment`](../delivery/release/paths/orders--contractId--batch-shipments.json#/post) · `ev:request-batch-shipment`
 
 - **承接第 1 步**：订货方签署《商品订单》
 
@@ -81,6 +91,8 @@
 
 2026年9月2日 10:00 UTC · 发货方（零售商） → 订货方（零售客户）
 
+[`confirmConfirmationBatchShipment`](../delivery/release/paths/batch-shipment-requests--batchShipmentRequestId--confirmation.json#/post) · `ev:confirm-batch-shipment`
+
 - **承接第 4 步**：订货方发起《分批发货申请》
 
 发货方签发第二批回执，两批共四件。
@@ -91,6 +103,8 @@
 - 本批件数：2（按「回执沿用申请的本批件数」自动核算）
 - 本批折后金额（分）：1800（按「会员分批按九折，其他批次沿用九五折」自动核算）
 
+<a id="story-whole-shipment"></a>
+
 ### 按标准折扣签约并一次发齐
 
 **业务目标**：逐步核对按标准折扣签约并一次发齐中的单据流转、经办责任与履约依据。
@@ -98,6 +112,8 @@
 #### 1. 订货方签署《商品订单》
 
 2026年9月1日 09:00 UTC · 订货方（零售客户） → 发货方（零售商）
+
+[`signContractOrder`](../delivery/release/paths/orders.json#/post) · `ev:sign-order`
 
 订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。
 
@@ -114,6 +130,8 @@
 
 2026年9月1日 10:00 UTC · 订货方（零售客户） → 发货方（零售商）
 
+[`requestRequestShipment`](../delivery/release/paths/orders--contractId--shipment.json#/post) · `ev:request-shipment`
+
 - **承接第 1 步**：订货方签署《商品订单》
 
 订货方按照订单申请整单发货。
@@ -128,6 +146,8 @@
 #### 3. 发货方确认《整单发货回执》
 
 2026年9月1日 12:00 UTC · 发货方（零售商） → 订货方（零售客户）
+
+[`confirmConfirmationShipment`](../delivery/release/paths/orders--contractId--shipment--confirmation.json#/post) · `ev:confirm-shipment`
 
 - **承接第 2 步**：订货方发起《整单发货申请》
 

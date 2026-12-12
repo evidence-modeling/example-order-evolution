@@ -33,31 +33,30 @@
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "quantity": {
       "description": "件数",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "件数",
       "type": "integer"
     },
     "signed_at": {
       "description": "签订时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "签订时间",
       "type": "string"
     },
     "total_minor": {
       "description": "标准折扣后总价（分）",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "标准折扣后总价（分）",
       "type": "integer"
     },
     "unit_price_minor": {
       "description": "单价（分）",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "单价（分）",
       "type": "integer"
     }
   },

@@ -4221,27 +4221,27 @@
           },
           "batch_quantity": {
             "description": "本批件数",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "本批件数",
             "type": "integer"
           },
           "batch_total_minor": {
             "description": "本批折后金额（分）",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "本批折后金额（分）",
             "type": "integer"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           }
         },
@@ -4376,18 +4376,19 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "shipped_quantity": {
             "description": "发货件数",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "发货件数",
             "type": "integer"
           }
         },
@@ -4520,31 +4521,30 @@
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "quantity": {
             "description": "件数",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "件数",
             "type": "integer"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "签订时间",
             "type": "string"
           },
           "total_minor": {
             "description": "标准折扣后总价（分）",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "标准折扣后总价（分）",
             "type": "integer"
           },
           "unit_price_minor": {
             "description": "单价（分）",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "单价（分）",
             "type": "integer"
           }
         },
@@ -4678,38 +4678,43 @@
           },
           "batch_quantity": {
             "description": "本批件数",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "本批件数",
             "type": "integer"
           },
           "expired_at": {
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "membership": {
             "description": "会员等级",
+            "title": "会员等级",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -4845,26 +4850,31 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },

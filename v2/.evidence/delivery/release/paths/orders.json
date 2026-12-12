@@ -211,14 +211,12 @@
             "properties": {
               "quantity": {
                 "description": "件数",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "件数",
                 "type": "integer"
               },
               "unit_price_minor": {
                 "description": "单价（分）",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "单价（分）",
                 "type": "integer"
               }
             },

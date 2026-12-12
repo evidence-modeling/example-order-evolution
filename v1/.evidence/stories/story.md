@@ -9,6 +9,8 @@
 
 ## 商品订单
 
+<a id="story-whole-shipment"></a>
+
 ### 按标准折扣签约并一次发齐
 
 **业务目标**：逐步核对按标准折扣签约并一次发齐中的单据流转、经办责任与履约依据。
@@ -16,6 +18,8 @@
 #### 1. 订货方签署《商品订单》
 
 2026年9月1日 09:00 UTC · 订货方（零售客户） → 发货方（零售商）
+
+[`signContractOrder`](../delivery/release/paths/orders.json#/post) · `ev:sign-order`
 
 订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。
 
@@ -32,6 +36,8 @@
 
 2026年9月1日 10:00 UTC · 订货方（零售客户） → 发货方（零售商）
 
+[`requestRequestShipment`](../delivery/release/paths/orders--contractId--shipment.json#/post) · `ev:request-shipment`
+
 - **承接第 1 步**：订货方签署《商品订单》
 
 订货方按照订单申请整单发货。
@@ -46,6 +52,8 @@
 #### 3. 发货方确认《整单发货回执》
 
 2026年9月1日 12:00 UTC · 发货方（零售商） → 订货方（零售客户）
+
+[`confirmConfirmationShipment`](../delivery/release/paths/orders--contractId--shipment--confirmation.json#/post) · `ev:confirm-shipment`
 
 - **承接第 2 步**：订货方发起《整单发货申请》
 

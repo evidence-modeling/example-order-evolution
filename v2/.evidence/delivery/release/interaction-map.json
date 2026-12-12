@@ -1,0 +1,669 @@
+{
+  "modelId": "order-evolution",
+  "problems": [
+    {
+      "category": "not_found",
+      "code": "route.missing"
+    },
+    {
+      "category": "transient_error",
+      "code": "route.methodNotAllowed"
+    },
+    {
+      "category": "field_validation",
+      "code": "request.malformed"
+    },
+    {
+      "category": "transient_error",
+      "code": "request.notAcceptable"
+    },
+    {
+      "category": "state_conflict",
+      "code": "request.preconditionFailed"
+    },
+    {
+      "category": "auth_required",
+      "code": "auth.unauthenticated"
+    },
+    {
+      "category": "permission_denied",
+      "code": "role.forbidden"
+    },
+    {
+      "category": "not_found",
+      "code": "resource.missing"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.invalid"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.forbiddenField"
+    },
+    {
+      "category": "business_rule",
+      "code": "guard.rejected"
+    },
+    {
+      "category": "business_rule",
+      "code": "invariant.violated"
+    },
+    {
+      "category": "business_rule",
+      "code": "derivation.failed"
+    },
+    {
+      "category": "state_conflict",
+      "code": "state.conflict"
+    },
+    {
+      "category": "state_conflict",
+      "code": "idempotency.conflict"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.missingProvider"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.rejected"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.contractViolation"
+    },
+    {
+      "category": "transient_error",
+      "code": "internal.error"
+    }
+  ],
+  "resources": [
+    {
+      "entityKey": "confirmation.batch-shipment",
+      "entityRef": "d8461798-8d46-5c1e-a115-6852f6106d1b",
+      "initialState": "recorded",
+      "label": "分批发货回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "targetResource": "contract.order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestBatchShipment",
+              "path": "/batch-shipment-requests/{batchShipmentRequestId}",
+              "targetResource": "request.batch-shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.shipment",
+      "entityRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "initialState": "recorded",
+      "label": "整单发货回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "targetResource": "contract.order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "targetResource": "request.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.batch-shipment",
+      "entityRef": "124bac64-0ee6-5390-a871-541288253a81",
+      "initialState": "open",
+      "label": "分批发货申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationBatchShipment\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-batch-shipment",
+              "method": "POST",
+              "operationId": "confirmConfirmationBatchShipment",
+              "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+              "targetResource": "confirmation.batch-shipment",
+              "targetState": "recorded",
+              "title": "登记分批发货回执",
+              "transitions": [
+                {
+                  "ruleRef": "rule.batch-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.batch-shipmentConfirmationBatchShipment",
+              "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+              "targetResource": "confirmation.batch-shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "targetResource": "contract.order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationBatchShipment",
+              "path": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+              "targetResource": "confirmation.batch-shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.batch-shipmentConfirmationBatchShipment",
+              "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+              "targetResource": "confirmation.batch-shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "targetResource": "contract.order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationBatchShipment",
+              "path": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+              "targetResource": "confirmation.batch-shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.batch-shipmentConfirmationBatchShipment",
+              "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+              "targetResource": "confirmation.batch-shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "targetResource": "contract.order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationBatchShipment",
+              "path": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+              "targetResource": "confirmation.batch-shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationBatchShipment"
+          ],
+          "requestRef": "124bac64-0ee6-5390-a871-541288253a81",
+          "ruleRef": "rule.batch-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "contract.order",
+      "entityRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "initialState": "recorded",
+      "label": "商品订单",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-batch-shipment / requestRequestBatchShipment\n  recorded : ev:request-shipment / requestRequestShipment",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-batch-shipment",
+              "method": "POST",
+              "operationId": "requestRequestBatchShipment",
+              "path": "/orders/{contractId}/batch-shipments",
+              "targetResource": "request.batch-shipment",
+              "targetState": "open",
+              "title": "发起分批发货申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-shipment",
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "targetResource": "request.shipment",
+              "targetState": "open",
+              "title": "发起整单发货申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-batch-shipments",
+              "method": "GET",
+              "operationId": "ledgerRequestBatchShipment",
+              "path": "/orders/{contractId}/batch-shipments",
+              "targetResource": "request.batch-shipment",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:child-shipment",
+              "method": "GET",
+              "operationId": "read-from-contract.orderRequestShipment",
+              "path": "/orders/{contractId}/shipment",
+              "targetResource": "request.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.shipment",
+      "entityRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "initialState": "open",
+      "label": "整单发货申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationShipment\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-shipment",
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "targetResource": "confirmation.shipment",
+              "targetState": "recorded",
+              "title": "登记整单发货回执",
+              "transitions": [
+                {
+                  "ruleRef": "rule.shipment-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.shipmentConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "targetResource": "contract.order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationShipment",
+              "path": "/shipment-confirmations/{shipmentConfirmationId}",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.shipmentConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "targetResource": "contract.order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationShipment",
+              "path": "/shipment-confirmations/{shipmentConfirmationId}",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.shipmentConfirmationShipment",
+              "path": "/orders/{contractId}/shipment/confirmation",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractOrder",
+              "path": "/orders/{contractId}",
+              "targetResource": "contract.order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationShipment",
+              "path": "/shipment-confirmations/{shipmentConfirmationId}",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationShipment"
+          ],
+          "requestRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+          "ruleRef": "rule.shipment-completed",
+          "to": "completed"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "entryRels": [
+        "ev:orders",
+        "ev:sign-order"
+      ],
+      "label": "发货方",
+      "operations": [
+        {
+          "halRel": "ev:confirm-batch-shipment",
+          "method": "POST",
+          "operationId": "confirmConfirmationBatchShipment",
+          "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+          "resource": "confirmation.batch-shipment"
+        },
+        {
+          "halRel": "ev:confirm-shipment",
+          "method": "POST",
+          "operationId": "confirmConfirmationShipment",
+          "path": "/orders/{contractId}/shipment/confirmation",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:child-batch-shipments",
+          "method": "GET",
+          "operationId": "ledgerRequestBatchShipment",
+          "path": "/orders/{contractId}/batch-shipments",
+          "resource": "request.batch-shipment"
+        },
+        {
+          "halRel": "ev:orders",
+          "method": "GET",
+          "operationId": "listContractOrder",
+          "path": "/orders",
+          "resource": "contract.order"
+        },
+        {
+          "halRel": "ev:child-shipment",
+          "method": "GET",
+          "operationId": "read-from-contract.orderRequestShipment",
+          "path": "/orders/{contractId}/shipment",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.batch-shipmentConfirmationBatchShipment",
+          "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+          "resource": "confirmation.batch-shipment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.shipmentConfirmationShipment",
+          "path": "/orders/{contractId}/shipment/confirmation",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationBatchShipment",
+          "path": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+          "resource": "confirmation.batch-shipment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationShipment",
+          "path": "/shipment-confirmations/{shipmentConfirmationId}",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractOrder",
+          "path": "/orders/{contractId}",
+          "resource": "contract.order"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestBatchShipment",
+          "path": "/batch-shipment-requests/{batchShipmentRequestId}",
+          "resource": "request.batch-shipment"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestShipment",
+          "path": "/shipment-requests/{shipmentRequestId}",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:sign-order",
+          "method": "POST",
+          "operationId": "signContractOrder",
+          "path": "/orders",
+          "resource": "contract.order"
+        }
+      ],
+      "resources": [
+        "confirmation.batch-shipment",
+        "confirmation.shipment",
+        "contract.order",
+        "request.batch-shipment",
+        "request.shipment"
+      ],
+      "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+    },
+    {
+      "entryRels": [
+        "ev:orders",
+        "ev:sign-order"
+      ],
+      "label": "订货方",
+      "operations": [
+        {
+          "halRel": "ev:child-batch-shipments",
+          "method": "GET",
+          "operationId": "ledgerRequestBatchShipment",
+          "path": "/orders/{contractId}/batch-shipments",
+          "resource": "request.batch-shipment"
+        },
+        {
+          "halRel": "ev:orders",
+          "method": "GET",
+          "operationId": "listContractOrder",
+          "path": "/orders",
+          "resource": "contract.order"
+        },
+        {
+          "halRel": "ev:child-shipment",
+          "method": "GET",
+          "operationId": "read-from-contract.orderRequestShipment",
+          "path": "/orders/{contractId}/shipment",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.batch-shipmentConfirmationBatchShipment",
+          "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+          "resource": "confirmation.batch-shipment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.shipmentConfirmationShipment",
+          "path": "/orders/{contractId}/shipment/confirmation",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationBatchShipment",
+          "path": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+          "resource": "confirmation.batch-shipment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationShipment",
+          "path": "/shipment-confirmations/{shipmentConfirmationId}",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractOrder",
+          "path": "/orders/{contractId}",
+          "resource": "contract.order"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestBatchShipment",
+          "path": "/batch-shipment-requests/{batchShipmentRequestId}",
+          "resource": "request.batch-shipment"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestShipment",
+          "path": "/shipment-requests/{shipmentRequestId}",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:request-batch-shipment",
+          "method": "POST",
+          "operationId": "requestRequestBatchShipment",
+          "path": "/orders/{contractId}/batch-shipments",
+          "resource": "request.batch-shipment"
+        },
+        {
+          "halRel": "ev:request-shipment",
+          "method": "POST",
+          "operationId": "requestRequestShipment",
+          "path": "/orders/{contractId}/shipment",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:sign-order",
+          "method": "POST",
+          "operationId": "signContractOrder",
+          "path": "/orders",
+          "resource": "contract.order"
+        }
+      ],
+      "resources": [
+        "confirmation.batch-shipment",
+        "confirmation.shipment",
+        "contract.order",
+        "request.batch-shipment",
+        "request.shipment"
+      ],
+      "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
+    }
+  ]
+}

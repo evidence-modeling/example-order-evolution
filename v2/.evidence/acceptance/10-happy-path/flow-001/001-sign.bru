@@ -30,6 +30,7 @@ vars:post-response {
   address_2_1: req.getUrl()
   address_2_1_1: res.body?._links?.["ev:request-batch-shipment"]
   identity_2_1: res.body?.id
+  collection_2_1: req.getUrl()
 }
 
 assert {
