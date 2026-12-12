@@ -124,7 +124,7 @@
   "collection.bru": "54fd929464cc4e4f6107a7c8f412c40791b6b6291ddb700cc71649249d92b9b2",
   "environments/test.bru": "0fc53991efc46cc8bf7447cbc45702a0b36bc92bdea0df3b80038a351be985e9",
   "evidence-acceptance.json": "3d586895767b26e50921495320dac8e25c8503d82e9490229004dd5f2a305774",
-  "index/manifest.json": "6d97ca2ca9a9ac6f0ffe394ea1169de30bdcb89818229c9a0f4f71134c5ffbaf",
+  "index/manifest.json": "5ac2ce9cda637b801141b409ec0b161026f6847bed6e06953319cb27c35b91f5",
   "index/slices/confirmConfirmationBatchShipment.json": "a6b6d744fe84819eaec0c10fda967ccc0e8e4c475aa3d16357ce6cfb4c9d1bfc",
   "index/slices/confirmConfirmationShipment.json": "2b6c6745f4f0e01c0822cd03d3cb65c66863bc1cc34615f1347eef043f831041",
   "index/slices/requestRequestBatchShipment.json": "a6a891c99c4e3d2526cbfa347815e0b2040776cbd2e38c85932354840a69171f",
