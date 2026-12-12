@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import {
   acceptance,
   addHours,
@@ -16,13 +17,8 @@ const root = 'examples/workflows/order-evolution';
 const workspace = `${root}/v2`;
 
 function integer(value, min) {
-  if (
-    (typeof value !== 'number' && !/^-?\d+$/.test(value)) ||
-    !Number.isSafeInteger(Number(value)) ||
-    Number(value) < min
-  )
-    throw invalid();
-  return Number(value);
+  if (!Number.isSafeInteger(value) || value < min) throw invalid();
+  return value;
 }
 
 function createOrderServer() {
@@ -34,11 +30,21 @@ function createOrderServer() {
     return data;
   }
   return fixture(workspace, {
+    records,
     reset() {
       records.clear();
       singletons.clear();
     },
     lookup: (path) => records.get(singletons.get(path) ?? path),
+    children(_path, [parentId]) {
+      const parent = `/orders/${parentId}`;
+      if (!records.has(parent)) throw missing();
+      return [...records.values()].filter(
+        ({ _links }) =>
+          _links.self.href.startsWith('/batch-shipment-requests/') &&
+          _links['ev:contract'].href === parent,
+      );
+    },
     post(operation, { args: [parentId], body, now, path }) {
       // Stable receipt IDs for the workshop's fixed in-memory clock, not a
       // production identifier scheme.
@@ -168,6 +174,27 @@ for (const [gate, expected] of [
       'happy',
     );
     const flows = [...new Set(suite.steps.map(({ flow }) => flow))];
+    const headers = {
+      'x-evidence-role': '9585a5ab-7019-5067-ab54-051836b482b6',
+      'x-evidence-actor': 'purchaser',
+    };
+    const discovery = await (await fetch(target, { headers })).json();
+    const orders = discovery._links['ev:orders'].href;
+    const page = await (
+      await fetch(`${target}${orders}?limit=1`, { headers })
+    ).json();
+    assert.equal(page._links.start.href, '/');
+    const order = page._embedded['ev:orders'][0];
+    assert.equal(order._links.collection.href, orders);
+    const batches = await (
+      await fetch(target + order._links['ev:child-batch-shipments'].href, {
+        headers,
+      })
+    ).json();
+    assert.equal(
+      batches._embedded['ev:batch-shipments'].length,
+      gate === 'regression' ? 0 : 2,
+    );
     if (
       !expected.every((id) => flows.includes(id)) ||
       (gate === 'regression' && flows.length !== 1)
