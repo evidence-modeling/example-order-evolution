@@ -14,6 +14,9 @@
         "self": {
           "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "batch_quantity": 2,
@@ -33,6 +36,9 @@
         "self": {
           "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "batch_quantity": 2,
@@ -46,34 +52,18 @@
       "$ref": "./HALLinks.json"
     },
     "batch_quantity": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
       "description": "本批件数",
-      "readOnly": true
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "readOnly": true,
+      "type": "integer"
     },
     "batch_total_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
       "description": "本批折后金额（分）",
-      "readOnly": true
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "readOnly": true,
+      "type": "integer"
     },
     "confirmed_at": {
       "description": "确认时间",

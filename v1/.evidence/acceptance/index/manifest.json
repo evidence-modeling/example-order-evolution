@@ -26,7 +26,7 @@
       "id": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
       "kind": "fulfillment",
       "name": "商品订单",
-      "routeCount": 8
+      "routeCount": 9
     }
   ],
   "tierCounts": {
@@ -57,6 +57,18 @@
       "concurrency.singleton_race"
     ],
     "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "problemDetails": {
+      "mediaType": "application/problem+json",
+      "fields": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "instance",
+        "code"
+      ],
+      "fieldErrors": "errors[].pointer"
+    },
     "pipelineOrder": [
       {
         "step": 1,
@@ -71,22 +83,19 @@
           401,
           403
         ],
-        "code": "role.forbidden",
-        "error": "role.forbidden"
+        "code": "role.forbidden"
       },
       {
         "step": 3,
         "check": "forbidden_fields",
         "status": 422,
-        "code": "input.forbiddenField",
-        "error": "INVALID_INPUT"
+        "code": "input.forbiddenField"
       },
       {
         "step": 4,
         "check": "schema_validation",
         "status": 422,
-        "code": "input.invalid",
-        "error": "INVALID_INPUT"
+        "code": "input.invalid"
       },
       {
         "step": 5,
@@ -131,7 +140,7 @@
         "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
         "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
         "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
-        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "Emit available POST actions as _links[rel] with href and title. Set templated to true for URI templates.",
         "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
       ]
     },
@@ -163,7 +172,7 @@
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1e4ec4e77cc912508590ee6f45bea97a5e4d73c688b8c22f0052319c1c36ccca",
+      "digest": "sha256:9e2f471536eb518e02a76370074106a8d01f087f229be9b51e69859a24cadbc2",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
     },
     {
@@ -177,7 +186,7 @@
         "signContractOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:01e6c3c4e836e868dbc7e9a83722061960bb989c8843c7b7a12602bd9db06fe1",
+      "digest": "sha256:40b0d0174747a488c127fbf6b844f1f83e3ace195e3826712a24ba5a0fb53c10",
       "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
     },
     {
@@ -189,7 +198,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5d28d279f34af107429201098ae534a22797877b618f33dca3c5a2ecef00e77a",
+      "digest": "sha256:660439e4520d320cd22ab2fb5dd5e038a0d84545bec5bd654c5538d5af5ca83b",
       "file": ".evidence/acceptance/index/slices/signContractOrder.json"
     }
   ],
@@ -202,6 +211,6 @@
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],
   "limitations": [
-    "派生属性 confirmation.shipment.shipped_quantity、request.shipment.expired_at、contract.order.total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.shipment.shipped_quantity、contract.order.total_minor、request.shipment.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ]
 }

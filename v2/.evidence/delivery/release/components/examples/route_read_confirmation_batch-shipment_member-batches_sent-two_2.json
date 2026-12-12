@@ -13,6 +13,9 @@
       "self": {
         "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "batch_quantity": 2,

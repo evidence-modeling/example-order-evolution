@@ -1,0 +1,61 @@
+{
+  "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+  "summary": "member-batches#sign",
+  "value": {
+    "_embedded": {
+      "ev:orders": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/orders/{contractId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "id": "order-2026-09-01080000",
+          "quantity": 4,
+          "signed_at": "2026-09-01T08:00:00Z",
+          "total_minor": 3800,
+          "unit_price_minor": 1000
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "first": {
+        "href": "/orders?offset=0&limit=20"
+      },
+      "last": {
+        "href": "/orders?offset=0&limit=20"
+      },
+      "search": {
+        "href": "/orders{?offset,limit}",
+        "templated": true
+      },
+      "self": {
+        "href": "/orders"
+      },
+      "start": {
+        "href": "/"
+      }
+    },
+    "limit": 20,
+    "offset": 0,
+    "total": 1
+  }
+}

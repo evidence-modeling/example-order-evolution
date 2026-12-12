@@ -36,6 +36,7 @@
       ],
       "routes": [
         "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+        "route.list.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
         "route.read-from-45e0a669-c0d6-5cad-acd8-ccdfd85aa693.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
         "route.read-from-c63680de-e3a5-53fb-a5ed-fc6791d94f58.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
         "route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
@@ -48,7 +49,7 @@
     }
   ],
   "limitations": [
-    "派生属性 confirmation.shipment.shipped_quantity、request.shipment.expired_at、contract.order.total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.shipment.shipped_quantity、contract.order.total_minor、request.shipment.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [],
   "modelId": "order-evolution",

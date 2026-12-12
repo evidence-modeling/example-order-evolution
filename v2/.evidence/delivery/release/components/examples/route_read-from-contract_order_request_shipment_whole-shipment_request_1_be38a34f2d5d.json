@@ -12,7 +12,8 @@
       ],
       "ev:confirm-shipment": {
         "href": "/orders/{contractId}/shipment/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记整单发货回执"
       },
       "ev:confirmations": [
         {
@@ -33,6 +34,9 @@
       "self": {
         "href": "/shipment-requests/{shipmentRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-09-02T10:00:00Z",

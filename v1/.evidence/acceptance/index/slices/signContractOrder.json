@@ -17,9 +17,9 @@
       "routeId": "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
       "operation": ".evidence/delivery/release/paths/orders.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_order.json"
       ]
     },
@@ -27,9 +27,9 @@
       "routeId": "route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
       "operation": ".evidence/delivery/release/paths/orders--contractId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_order.json"
       ]
     },
@@ -83,6 +83,7 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "collection",
       "ev:request-shipment",
       "ev:child-shipment"
     ],

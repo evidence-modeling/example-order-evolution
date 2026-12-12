@@ -12,7 +12,8 @@
       ],
       "ev:confirm-batch-shipment": {
         "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记分批发货回执"
       },
       "ev:confirmations": [
         {
@@ -33,6 +34,9 @@
       "self": {
         "href": "/batch-shipment-requests/{batchShipmentRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "batch_quantity": 2,

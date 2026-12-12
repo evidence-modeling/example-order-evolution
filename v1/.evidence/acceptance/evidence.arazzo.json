@@ -81,6 +81,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -387,6 +388,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -395,7 +399,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "role.unauthorized"
@@ -440,6 +445,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -447,7 +458,10 @@
             "path": "/orders"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "omitAuth": true
@@ -499,6 +513,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/quantity\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -507,7 +530,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/quantity",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
@@ -561,6 +587,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/total_minor\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -569,7 +604,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/total_minor",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
@@ -651,6 +689,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -696,6 +735,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -704,7 +746,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
@@ -786,6 +829,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -823,6 +867,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -832,7 +882,10 @@
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:confirm-shipment"
@@ -917,6 +970,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -945,6 +999,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -953,7 +1013,10 @@
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "omitAuth": true
@@ -1035,6 +1098,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -1082,6 +1146,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -1090,7 +1163,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
@@ -1172,6 +1248,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -1271,6 +1348,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -1279,7 +1362,10 @@
             "fromStepId": "step-2"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:confirm-shipment"
@@ -1364,6 +1450,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -1480,6 +1567,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -1488,7 +1578,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
@@ -1570,6 +1661,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -1742,6 +1834,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -1750,7 +1845,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6"
@@ -1832,6 +1928,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -1996,6 +2093,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -2005,7 +2108,10 @@
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "omitAuth": true
@@ -2087,6 +2193,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -2261,6 +2368,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/shipped_quantity\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -2269,7 +2385,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/shipped_quantity",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
@@ -2351,6 +2470,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -2572,6 +2692,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -2580,7 +2706,10 @@
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "omitAuth": true
@@ -2662,6 +2791,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-shipment"
             ],
             "roleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
@@ -2901,6 +3031,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -2909,7 +3042,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"

@@ -25,6 +25,12 @@
       "route_ledger_request_batch-shipment_member-batches_batch-two_2_18f7302cc503": {
         "$ref": "./components/examples/route_ledger_request_batch-shipment_member-batches_batch-two_2_18f7302cc503.json"
       },
+      "route_list_contract_order_member-batches_sign_1_e529cabc127a": {
+        "$ref": "./components/examples/route_list_contract_order_member-batches_sign_1_e529cabc127a.json"
+      },
+      "route_list_contract_order_whole-shipment_sign_2_efb10ace458f": {
+        "$ref": "./components/examples/route_list_contract_order_whole-shipment_sign_2_efb10ace458f.json"
+      },
       "route_read-from-contract_order_request_shipment_whole-shipment_request_1_be38a34f2d5d": {
         "$ref": "./components/examples/route_read-from-contract_order_request_shipment_whole-shipment_request_1_be38a34f2d5d.json"
       },
@@ -117,14 +123,17 @@
       }
     },
     "schemas": {
-      "ErrorResponse": {
-        "$ref": "./components/schemas/ErrorResponse.json"
+      "ApiRoot": {
+        "$ref": "./components/schemas/ApiRoot.json"
       },
       "HALLink": {
         "$ref": "./components/schemas/HALLink.json"
       },
       "HALLinks": {
         "$ref": "./components/schemas/HALLinks.json"
+      },
+      "ProblemDetails": {
+        "$ref": "./components/schemas/ProblemDetails.json"
       },
       "confirmation_batch-shipment": {
         "$ref": "./components/schemas/confirmation_batch-shipment.json"
@@ -134,6 +143,12 @@
       },
       "contract_order": {
         "$ref": "./components/schemas/contract_order.json"
+      },
+      "contract_orderCollection": {
+        "$ref": "./components/schemas/contract_orderCollection.json"
+      },
+      "contract_orderSummary": {
+        "$ref": "./components/schemas/contract_orderSummary.json"
       },
       "request_batch-shipment": {
         "$ref": "./components/schemas/request_batch-shipment.json"
@@ -170,6 +185,9 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/": {
+      "$ref": "./paths/root-8a5edab28263.json"
+    },
     "/batch-shipment-confirmations/{batchShipmentConfirmationId}": {
       "$ref": "./paths/batch-shipment-confirmations--batchShipmentConfirmationId.json"
     },
@@ -204,33 +222,15 @@
   "tags": [
     {
       "description": "签署契约，确立双方权责。",
-      "name": "flow:signing",
-      "x-displayName": "契约签署"
+      "name": "flow:signing"
     },
     {
       "description": "发起履约请求与登记确认凭证。",
-      "name": "flow:fulfillment",
-      "x-displayName": "正常履约"
+      "name": "flow:fulfillment"
     },
     {
       "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
-    }
-  ],
-  "x-tagGroups": [
-    {
-      "name": "正常业务流（Primary Flow）",
-      "tags": [
-        "flow:signing",
-        "flow:fulfillment"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
-      ]
+      "name": "flow:queries"
     }
   ]
 }

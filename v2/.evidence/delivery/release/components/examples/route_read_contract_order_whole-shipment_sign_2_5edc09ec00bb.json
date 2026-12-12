@@ -3,6 +3,9 @@
   "summary": "whole-shipment#sign",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/orders"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -20,15 +23,20 @@
       },
       "ev:request-batch-shipment": {
         "href": "/orders/{contractId}/batch-shipments",
-        "templated": true
+        "templated": true,
+        "title": "发起分批发货申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-shipment": {
         "href": "/orders/{contractId}/shipment",
-        "templated": true
+        "templated": true,
+        "title": "发起整单发货申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/orders/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "id": "order-2026-09-01090000",

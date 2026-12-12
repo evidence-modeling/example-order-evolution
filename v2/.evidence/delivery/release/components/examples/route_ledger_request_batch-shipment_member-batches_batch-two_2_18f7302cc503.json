@@ -16,6 +16,9 @@
             "self": {
               "href": "/batch-shipment-requests/{batchShipmentRequestId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "batch_quantity": 2,
@@ -34,11 +37,28 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/orders/{contractId}/batch-shipments?offset=0&limit=20",
+        "templated": true
+      },
+      "last": {
+        "href": "/orders/{contractId}/batch-shipments?offset=0&limit=20",
+        "templated": true
+      },
+      "search": {
+        "href": "/orders/{contractId}/batch-shipments{?offset,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/orders/{contractId}/batch-shipments",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
+    "limit": 20,
+    "offset": 0,
     "total": 1
   }
 }

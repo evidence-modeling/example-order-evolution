@@ -5,18 +5,10 @@
       "$ref": "./HALLinks.json"
     },
     "batch_quantity": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "本批件数"
+      "description": "本批件数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "expired_at": {
       "description": "截止时间",

@@ -25,7 +25,8 @@
         "publicReadContexts": [],
         "roleHeader": "x-evidence-role",
         "scheme": "header"
-      }
+      },
+      "curieHrefTemplate": "https://evidence.local/rels/{rel}"
     },
     "flows": [
       {
@@ -63,6 +64,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -290,6 +292,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -687,7 +690,8 @@
             "actingRoleRef": "role.unauthorized",
             "asOf": "2026-09-01T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -730,7 +734,10 @@
           {
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [],
@@ -774,7 +781,10 @@
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -817,7 +827,10 @@
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/total_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -887,6 +900,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -905,7 +919,8 @@
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -981,6 +996,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -999,7 +1015,8 @@
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -1069,6 +1086,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1086,7 +1104,10 @@
           {
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -1166,6 +1187,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1183,7 +1205,10 @@
           {
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -1257,6 +1282,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1274,7 +1300,10 @@
           {
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -1349,6 +1378,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1367,7 +1397,10 @@
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/batch_quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -1442,6 +1475,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1460,7 +1494,10 @@
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -1537,6 +1574,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1555,7 +1593,10 @@
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -1627,6 +1668,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1693,7 +1735,10 @@
           {
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -1774,6 +1819,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1835,7 +1881,10 @@
           {
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -1913,6 +1962,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -1975,7 +2025,8 @@
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T10:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -2045,6 +2096,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -2154,7 +2206,8 @@
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T11:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -2228,6 +2281,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -2332,7 +2386,8 @@
             "actingRoleRef": "9585a5ab-7019-5067-ab54-051836b482b6",
             "asOf": "2026-09-01T12:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -2403,6 +2458,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -2511,7 +2567,10 @@
           {
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -2586,6 +2645,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -2689,7 +2749,10 @@
           {
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T12:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -2761,6 +2824,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -2870,7 +2934,10 @@
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T11:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/batch_quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -2946,6 +3013,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -3050,7 +3118,10 @@
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T12:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/shipped_quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -3123,6 +3194,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -3273,7 +3345,10 @@
           {
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -3351,6 +3426,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -3495,7 +3571,10 @@
           {
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T12:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
             "dependencies": [
@@ -3570,6 +3649,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -3721,7 +3801,8 @@
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T11:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -3795,6 +3876,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:child-batch-shipments",
               "ev:request-batch-shipment",
               "ev:request-shipment"
@@ -3940,7 +4022,8 @@
             "actingRoleRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
             "asOf": "2026-09-01T12:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
@@ -4070,6 +4153,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -4113,6 +4199,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -4128,34 +4220,18 @@
             "$ref": "#/components/schemas/HALLinks"
           },
           "batch_quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "本批件数",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "batch_total_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "本批折后金额（分）",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -4230,6 +4306,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -4273,6 +4352,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -4299,19 +4384,11 @@
             "type": "string"
           },
           "shipped_quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "发货件数",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           }
         },
         "required": [
@@ -4374,6 +4451,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -4417,6 +4497,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -4437,18 +4523,10 @@
             "type": "string"
           },
           "quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "件数"
+            "description": "件数",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "signed_at": {
             "description": "签订时间",
@@ -4457,33 +4535,17 @@
             "type": "string"
           },
           "total_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "标准折扣后总价（分）",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "unit_price_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "单价（分）"
+            "description": "单价（分）",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           }
         },
         "required": [
@@ -4548,6 +4610,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -4591,6 +4656,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -4606,18 +4677,10 @@
             "$ref": "#/components/schemas/HALLinks"
           },
           "batch_quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "本批件数"
+            "description": "本批件数",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "expired_at": {
             "description": "截止时间",
@@ -4712,6 +4775,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -4754,6 +4820,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },

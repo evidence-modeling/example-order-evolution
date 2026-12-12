@@ -55,6 +55,7 @@
         "route.confirm.d8461798-8d46-5c1e-a115-6852f6106d1b",
         "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
         "route.ledger.124bac64-0ee6-5390-a871-541288253a81",
+        "route.list.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
         "route.read-from-124bac64-0ee6-5390-a871-541288253a81.d8461798-8d46-5c1e-a115-6852f6106d1b",
         "route.read-from-45e0a669-c0d6-5cad-acd8-ccdfd85aa693.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
         "route.read-from-c63680de-e3a5-53fb-a5ed-fc6791d94f58.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
@@ -71,7 +72,7 @@
     }
   ],
   "limitations": [
-    "派生属性 confirmation.batch-shipment.batch_quantity、confirmation.batch-shipment.batch_total_minor、confirmation.shipment.shipped_quantity、request.batch-shipment.expired_at、request.shipment.expired_at、contract.order.total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.batch-shipment.batch_quantity、confirmation.batch-shipment.batch_total_minor、confirmation.shipment.shipped_quantity、request.batch-shipment.expired_at、contract.order.total_minor、request.shipment.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [],
   "modelId": "order-evolution",
