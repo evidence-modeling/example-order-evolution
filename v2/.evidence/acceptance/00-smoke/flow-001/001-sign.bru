@@ -11,7 +11,6 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: 9585a5ab-7019-5067-ab54-051836b482b6
   x-evidence-actor: primary
@@ -42,43 +41,7 @@ assert {
 }
 
 tests {
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
-  });
-  test("201 requires a non-empty Location header", function () {
-    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
-  });
-  test("Generated ID matches Location and self", function () {
-    const id = res.body?.id;
-    expect(id).to.be.a("string").and.not.empty;
-    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
-    expect(resourceId(res.getHeader("location"))).to.equal(id);
-    expect(resourceId(res.body._links.self.href)).to.equal(id);
-  });
-  test("HAL link self", function () {
-    const value = res.body?._links?.["self"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link curies", function () {
-    const value = res.body?._links?.["curies"];
-    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
-  });
-  test("HAL link collection", function () {
-    const value = res.body?._links?.["collection"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:child-batch-shipments", function () {
-    const value = res.body?._links?.["ev:child-batch-shipments"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:request-batch-shipment", function () {
-    const value = res.body?._links?.["ev:request-batch-shipment"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:request-shipment", function () {
-    const value = res.body?._links?.["ev:request-shipment"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","collection","ev:child-batch-shipments","ev:request-batch-shipment","ev:request-shipment"],"curieHref":"https://evidence.local/rels/{rel}"});
 }
 
 settings {

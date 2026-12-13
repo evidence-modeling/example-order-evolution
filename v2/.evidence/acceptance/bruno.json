@@ -1,5 +1,8 @@
 {
   "version": "1",
   "name": "order-evolution acceptance",
-  "type": "collection"
+  "type": "collection",
+  "scripts": {
+    "flow": "sequential"
+  }
 }
