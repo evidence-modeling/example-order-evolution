@@ -1,0 +1,36 @@
+meta {
+  name: member-batches#sent-two#completed-member-batches#batch-two
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 7de4e6c3-a1b2-5ee3-a760-6dbf544393f4
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_7}}
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "completed"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_32_6", "address_32_6_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":false},"required":["self","curies","ev:confirmations","ev:contract","ev:result"],"forbidden":["ev:confirm-batch-shipment"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

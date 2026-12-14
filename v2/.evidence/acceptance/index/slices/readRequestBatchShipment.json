@@ -1,0 +1,120 @@
+{
+  "activatedByStories": [
+    "read.context-order-d10b69ef607e"
+  ],
+  "sliceKey": "readRequestBatchShipment",
+  "tier": "happy",
+  "dependsOn": [
+    "requestRequestBatchShipment"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "member-batches",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 3,
+    "stepRef": "member-batches#sent-one#discover",
+    "bruFile": "10-happy-path/flow-001/003-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.124bac64-0ee6-5390-a871-541288253a81",
+      "operation": ".evidence/delivery/release/paths/batch-shipment-requests--batchShipmentRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_batch-shipment.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.batch-shipment-deadline",
+        "file": ".evidence/model/rules/rule--batch-shipment-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.124bac64-0ee6-5390-a871-541288253a81"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "124bac64-0ee6-5390-a871-541288253a81",
+    "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+    "purpose": "read",
+    "allowedRoles": [
+      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "9585a5ab-7019-5067-ab54-051836b482b6"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "9585a5ab-7019-5067-ab54-051836b482b6"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-batch-shipment",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationBatchShipment",
+      "read-from-request.batch-shipmentConfirmationBatchShipment",
+      "readConfirmationBatchShipment",
+      "readContractOrder"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-sign.bru",
+      "10-happy-path/flow-001/002-batch-one.bru",
+      "10-happy-path/flow-001/003-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-sign.bru 10-happy-path/flow-001/002-batch-one.bru 10-happy-path/flow-001/003-discover.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "member-batches__http__batch-one__route.read.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated",
+        "folder": "30-derived-neg/member-batches__http__batch-one__route.read.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.124bac64-0ee6-5390-a871-541288253a81",
+        "sourceFlowId": "member-batches",
+        "sourceStepRef": "member-batches#batch-one",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/member-batches__http__batch-one__route.read.124bac64-0ee6-5390-a871-541288253a81__auth-unauthenticated --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

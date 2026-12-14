@@ -11,10 +11,16 @@
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
   },
+  "activatedByStories": [
+    "member-batches",
+    "read.context-order-52b090567f13",
+    "read.context-order-d10b69ef607e",
+    "whole-shipment"
+  ],
   "model": {
     "id": "order-evolution",
     "name": "订单履约演进",
-    "digest": "sha256:51b65991a2e8c4a78fb3cb838ae789157328295a89336ef16c7030b29f22a54b",
+    "digest": "sha256:1dbdf396b321c7cd1ac743c48c1a7d903fdacf00dd1fb0e76b468f18026549bc",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -31,9 +37,9 @@
   ],
   "tierCounts": {
     "smoke": 1,
-    "happy": 1,
+    "happy": 3,
     "rule_counterexample": 0,
-    "derived_negative": 25
+    "derived_negative": 29
   },
   "contract": {
     "readOnlyPaths": [
@@ -161,6 +167,9 @@
   },
   "slices": [
     {
+      "activatedByStories": [
+        "member-batches"
+      ],
       "sliceKey": "confirmConfirmationBatchShipment",
       "routeId": "route.confirm.d8461798-8d46-5c1e-a115-6852f6106d1b",
       "method": "POST",
@@ -168,13 +177,17 @@
       "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
       "tier": "happy",
       "dependsOn": [
+        "readRequestBatchShipment",
         "requestRequestBatchShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:018be7130a4af82a464e05e12851b32d2eee84f9b57abdbdf76bdc37d52411b1",
+      "digest": "sha256:2669799fe5cf4745708ea1e7f270da36ac638a9e3f37a440a7f5c5c097a34557",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationBatchShipment.json"
     },
     {
+      "activatedByStories": [
+        "whole-shipment"
+      ],
       "sliceKey": "confirmConfirmationShipment",
       "routeId": "route.confirm.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
       "method": "POST",
@@ -182,13 +195,191 @@
       "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
       "tier": "smoke",
       "dependsOn": [
+        "readRequestShipment",
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:31426c68117dae96ef7da6be08f59199abcc4f03e9f9fbb6105b25873f39edea",
+      "digest": "sha256:7c705b88ff251aa18fce12c2c9b7d6a051dccf260a9c89b95b4c3a9c9f9e3436",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
     },
     {
+      "activatedByStories": [
+        "read.context-order-d10b69ef607e"
+      ],
+      "sliceKey": "ledgerRequestBatchShipment",
+      "routeId": "route.ledger.124bac64-0ee6-5390-a871-541288253a81",
+      "method": "GET",
+      "path": "/orders/{contractId}/batch-shipments",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestBatchShipment",
+        "signContractOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9fd0c65fe719e80b0876dfc7a7ace966018705ca29fa4a1ad4dd359288837a47",
+      "file": ".evidence/acceptance/index/slices/ledgerRequestBatchShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-52b090567f13"
+      ],
+      "sliceKey": "listContractOrder",
+      "routeId": "route.list.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "method": "GET",
+      "path": "/orders",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:7a949e008478d90ce700ffe77b22f4dde06ba57dbc5ef1f4dacd3a0311d0ca15",
+      "file": ".evidence/acceptance/index/slices/listContractOrder.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-52b090567f13"
+      ],
+      "sliceKey": "read-from-contract.orderRequestShipment",
+      "routeId": "route.read-from-c63680de-e3a5-53fb-a5ed-fc6791d94f58.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "method": "GET",
+      "path": "/orders/{contractId}/shipment",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestShipment",
+        "signContractOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f7c98008a4c7c9122a1198c0c5fc6ec432656711d621d1e18e7b421fde90bef3",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.orderRequestShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-d10b69ef607e"
+      ],
+      "sliceKey": "read-from-request.batch-shipmentConfirmationBatchShipment",
+      "routeId": "route.read-from-124bac64-0ee6-5390-a871-541288253a81.d8461798-8d46-5c1e-a115-6852f6106d1b",
+      "method": "GET",
+      "path": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationBatchShipment",
+        "requestRequestBatchShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:6c10af013a09851d5a08430fa13c472ef17cb4cd070c5214edc168ef92927dea",
+      "file": ".evidence/acceptance/index/slices/read-from-request.batch-shipmentConfirmationBatchShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-52b090567f13"
+      ],
+      "sliceKey": "read-from-request.shipmentConfirmationShipment",
+      "routeId": "route.read-from-45e0a669-c0d6-5cad-acd8-ccdfd85aa693.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "method": "GET",
+      "path": "/orders/{contractId}/shipment/confirmation",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationShipment",
+        "signContractOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e298bb48d4e58f42dcb02d537385e1864e87ec7e42e16c4d961e26919b146b2b",
+      "file": ".evidence/acceptance/index/slices/read-from-request.shipmentConfirmationShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-d10b69ef607e"
+      ],
+      "sliceKey": "readConfirmationBatchShipment",
+      "routeId": "route.read.d8461798-8d46-5c1e-a115-6852f6106d1b",
+      "method": "GET",
+      "path": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationBatchShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b3a9896bdc1736ee34e897c723c9e4694115fe9bdd11db963a45fe7bc8538843",
+      "file": ".evidence/acceptance/index/slices/readConfirmationBatchShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-52b090567f13"
+      ],
+      "sliceKey": "readConfirmationShipment",
+      "routeId": "route.read.e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "method": "GET",
+      "path": "/shipment-confirmations/{shipmentConfirmationId}",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f505520ddff9c42e6058b907b7a19d60f67101201b9ca47e18c6b70db69f216d",
+      "file": ".evidence/acceptance/index/slices/readConfirmationShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-52b090567f13"
+      ],
+      "sliceKey": "readContractOrder",
+      "routeId": "route.read.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "method": "GET",
+      "path": "/orders/{contractId}",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:70ae3a3975f4734096b27f715815309b1bbf805cfcaf135fcec4fc51e1f26a42",
+      "file": ".evidence/acceptance/index/slices/readContractOrder.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-d10b69ef607e"
+      ],
+      "sliceKey": "readRequestBatchShipment",
+      "routeId": "route.read.124bac64-0ee6-5390-a871-541288253a81",
+      "method": "GET",
+      "path": "/batch-shipment-requests/{batchShipmentRequestId}",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestBatchShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:bda38769fcb87dc62db580ff7b1021dcf5a4a268274edf9b0f581933c51cb6de",
+      "file": ".evidence/acceptance/index/slices/readRequestBatchShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-order-52b090567f13"
+      ],
+      "sliceKey": "readRequestShipment",
+      "routeId": "route.read.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "method": "GET",
+      "path": "/shipment-requests/{shipmentRequestId}",
+      "contextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:cc4260c8888b51ea8d945b7f3d63fea933082d51aa0385d25e9559afb698e93a",
+      "file": ".evidence/acceptance/index/slices/readRequestShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "member-batches"
+      ],
       "sliceKey": "requestRequestBatchShipment",
       "routeId": "route.request.124bac64-0ee6-5390-a871-541288253a81",
       "method": "POST",
@@ -199,10 +390,13 @@
         "signContractOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d2925059c05e9cc5343954ecb2b37e701c28fa1e89cd138df393ff6ce0668f0b",
+      "digest": "sha256:569f57f27964b84b1771a4dac49492ada071c47645058c5768ce6014302b5388",
       "file": ".evidence/acceptance/index/slices/requestRequestBatchShipment.json"
     },
     {
+      "activatedByStories": [
+        "whole-shipment"
+      ],
       "sliceKey": "requestRequestShipment",
       "routeId": "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
       "method": "POST",
@@ -213,10 +407,14 @@
         "signContractOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:91c553d13454119e099e73b8e22737b7726b398ef5869ca44ce2f0c11852a279",
+      "digest": "sha256:f6908fa06ceffdd376ef45e1bb89f554ecd67b05c86dd80c243d8301af22de88",
       "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
     },
     {
+      "activatedByStories": [
+        "member-batches",
+        "whole-shipment"
+      ],
       "sliceKey": "signContractOrder",
       "routeId": "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
       "method": "POST",
@@ -225,7 +423,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:63b9a56f4a135919a914b138ddcb08dcc1cfad1fb700f6d1b3003d62c10878af",
+      "digest": "sha256:46979963aa972889cb2104e42da94c048de75b189ced054dba69a683a9bdb41f",
       "file": ".evidence/acceptance/index/slices/signContractOrder.json"
     }
   ],

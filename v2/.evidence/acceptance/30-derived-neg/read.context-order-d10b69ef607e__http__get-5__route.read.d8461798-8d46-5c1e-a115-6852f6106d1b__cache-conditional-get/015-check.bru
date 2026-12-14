@@ -1,0 +1,32 @@
+meta {
+  name: read.context-order-d10b69ef607e__http__get-5__route.read.d8461798-8d46-5c1e-a115-6852f6106d1b__cache-conditional-get#check
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{host}}/batch-shipment-confirmations/{{capture_33_4_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  x-evidence-role: 9585a5ab-7019-5067-ab54-051836b482b6
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_7}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

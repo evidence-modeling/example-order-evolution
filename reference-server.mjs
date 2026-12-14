@@ -22,6 +22,7 @@ function integer(value, min) {
 }
 
 function createOrderServer() {
+  let sequence = 0;
   const records = new Map();
   const singletons = new Map();
   function put(href, fields, links) {
@@ -54,7 +55,7 @@ function createOrderServer() {
         operation === 'signContractOrder'
           ? 'order'
           : `${type}-${operation.startsWith('requestRequest') ? 'request' : 'receipt'}`;
-      const id = `${prefix}-${now.replace(/[:TZ]/g, '')}`;
+      const id = `${prefix}-${now.replace(/[:TZ]/g, '')}-${++sequence}`;
       if (operation === 'signContractOrder') {
         const quantity = integer(body.quantity, 1);
         const unit_price_minor = integer(body.unit_price_minor, 0);
@@ -197,7 +198,9 @@ for (const [gate, expected] of [
     );
     if (
       !expected.every((id) => flows.includes(id)) ||
-      (gate === 'regression' && flows.length !== 1)
+      (gate === 'regression' &&
+        (flows.filter((id) => !id.startsWith('read.')).length !== 1 ||
+          !flows.some((id) => id.startsWith('read.'))))
     )
       throw new Error(`Unexpected ${gate} selection: ${flows.join(', ')}`);
     console.log(

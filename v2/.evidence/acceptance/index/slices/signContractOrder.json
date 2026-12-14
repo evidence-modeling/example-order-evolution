@@ -1,4 +1,8 @@
 {
+  "activatedByStories": [
+    "member-batches",
+    "whole-shipment"
+  ],
   "sliceKey": "signContractOrder",
   "tier": "smoke",
   "dependsOn": [],
@@ -75,8 +79,8 @@
     "causalPredecessors": [],
     "capabilities": [],
     "readAllowedRoles": [
-      "9585a5ab-7019-5067-ab54-051836b482b6",
-      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "9585a5ab-7019-5067-ab54-051836b482b6"
     ]
   },
   "navigation": {
@@ -90,6 +94,10 @@
       "ev:child-shipment"
     ],
     "targetSlices": [
+      "ledgerRequestBatchShipment",
+      "listContractOrder",
+      "read-from-contract.orderRequestShipment",
+      "readContractOrder",
       "requestRequestBatchShipment",
       "requestRequestShipment"
     ]

@@ -1,0 +1,41 @@
+meta {
+  name: whole-shipment#shipped#discover
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 7de4e6c3-a1b2-5ee3-a760-6dbf544393f4
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_3}}
+}
+
+vars:post-response {
+  address_31_3: req.getUrl()
+  address_31_3_1: res.body?._links?.["ev:confirm-shipment"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_31_2", "address_31_2_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-shipment"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

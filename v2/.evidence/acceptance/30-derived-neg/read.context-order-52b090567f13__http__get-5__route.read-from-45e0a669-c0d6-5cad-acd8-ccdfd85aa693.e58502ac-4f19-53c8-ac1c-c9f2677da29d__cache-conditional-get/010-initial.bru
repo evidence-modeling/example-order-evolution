@@ -1,0 +1,35 @@
+meta {
+  name: read.context-order-52b090567f13__http__get-5__route.read-from-45e0a669-c0d6-5cad-acd8-ccdfd85aa693.e58502ac-4f19-53c8-ac1c-c9f2677da29d__cache-conditional-get#check#initial
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{host}}/orders/{{capture_30_1_1}}/shipment/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 9585a5ab-7019-5067-ab54-051836b482b6
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_3}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

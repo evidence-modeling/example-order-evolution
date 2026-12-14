@@ -1,0 +1,110 @@
+{
+  "type": "read_story",
+  "id": "read.context-order-52b090567f13",
+  "title": "查阅按标准折扣签约并一次发齐 · 商品订单",
+  "origin": "ai_derived",
+  "primaryContextRef": "21ca2a8c-5973-563b-a05e-3c2d316beeab",
+  "prerequisites": [
+    {
+      "storyId": "whole-shipment"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetEntityRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "whole-shipment#sign"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetEntityRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "whole-shipment#sign"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetEntityRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "whole-shipment#request"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetEntityRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "whole-shipment#request"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetEntityRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "whole-shipment#shipped"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetEntityRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "whole-shipment#shipped"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetEntityRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "whole-shipment#shipped"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetEntityRef": "e58502ac-4f19-53c8-ac1c-c9f2677da29d",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "whole-shipment#shipped"
+    },
+    {
+      "id": "get-9",
+      "sequence": 9,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetEntityRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "whole-shipment#sign"
+    },
+    {
+      "id": "get-10",
+      "sequence": 10,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetEntityRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "whole-shipment#sign"
+    },
+    {
+      "id": "get-11",
+      "sequence": 11,
+      "actorRef": "9585a5ab-7019-5067-ab54-051836b482b6",
+      "targetEntityRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "whole-shipment#request"
+    },
+    {
+      "id": "get-12",
+      "sequence": 12,
+      "actorRef": "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "targetEntityRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "whole-shipment#request"
+    }
+  ]
+}

@@ -1,7 +1,11 @@
 {
+  "activatedByStories": [
+    "whole-shipment"
+  ],
   "sliceKey": "confirmConfirmationShipment",
   "tier": "smoke",
   "dependsOn": [
+    "readRequestShipment",
     "requestRequestShipment"
   ],
   "dependsOnDomainSeeds": false,
@@ -96,8 +100,8 @@
     ],
     "capabilities": [],
     "readAllowedRoles": [
-      "9585a5ab-7019-5067-ab54-051836b482b6",
-      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4"
+      "7de4e6c3-a1b2-5ee3-a760-6dbf544393f4",
+      "9585a5ab-7019-5067-ab54-051836b482b6"
     ]
   },
   "navigation": {
@@ -107,7 +111,11 @@
       "ev:contract",
       "ev:request"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "readConfirmationShipment",
+      "readContractOrder",
+      "readRequestShipment"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
