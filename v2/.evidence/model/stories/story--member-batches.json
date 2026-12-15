@@ -18,10 +18,8 @@
       "narration": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
       "values": {
         "id": "order-2026-09-01080000",
-        "signed_at": "2026-09-01T08:00:00Z",
         "quantity": 4,
-        "unit_price_minor": 1000,
-        "total_minor": 3800
+        "unit_price_minor": 1000
       }
     },
     {
@@ -36,8 +34,6 @@
       "narration": "会员申请先发两件。",
       "values": {
         "id": "batch-shipment-request-2026-09-01100000",
-        "started_at": "2026-09-01T10:00:00Z",
-        "expired_at": "2026-09-02T10:00:00Z",
         "batch_quantity": 2,
         "membership": "member"
       }
@@ -53,10 +49,7 @@
       "basedOn": ["batch-one"],
       "narration": "发货方签发第一批回执，按九折计 1800 分。",
       "values": {
-        "id": "batch-shipment-receipt-2026-09-01110000",
-        "confirmed_at": "2026-09-01T11:00:00Z",
-        "batch_quantity": 2,
-        "batch_total_minor": 1800
+        "id": "batch-shipment-receipt-2026-09-01110000"
       }
     },
     {
@@ -71,8 +64,6 @@
       "narration": "会员申请发送剩余两件。",
       "values": {
         "id": "batch-shipment-request-2026-09-02090000",
-        "started_at": "2026-09-02T09:00:00Z",
-        "expired_at": "2026-09-03T09:00:00Z",
         "batch_quantity": 2,
         "membership": "member"
       }
@@ -88,10 +79,7 @@
       "basedOn": ["batch-two"],
       "narration": "发货方签发第二批回执，两批共四件。",
       "values": {
-        "id": "batch-shipment-receipt-2026-09-02100000",
-        "confirmed_at": "2026-09-02T10:00:00Z",
-        "batch_quantity": 2,
-        "batch_total_minor": 1800
+        "id": "batch-shipment-receipt-2026-09-02100000"
       }
     }
   ]

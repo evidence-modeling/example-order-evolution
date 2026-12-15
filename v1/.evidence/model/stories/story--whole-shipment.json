@@ -17,10 +17,8 @@
       "narration": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
       "values": {
         "id": "order-2026-09-01090000",
-        "signed_at": "2026-09-01T09:00:00Z",
         "quantity": 4,
-        "unit_price_minor": 1000,
-        "total_minor": 3800
+        "unit_price_minor": 1000
       }
     },
     {
@@ -34,9 +32,7 @@
       "basedOn": ["sign"],
       "narration": "订货方按照订单申请整单发货。",
       "values": {
-        "id": "shipment-request-2026-09-01100000",
-        "started_at": "2026-09-01T10:00:00Z",
-        "expired_at": "2026-09-02T10:00:00Z"
+        "id": "shipment-request-2026-09-01100000"
       }
     },
     {
@@ -50,9 +46,7 @@
       "basedOn": ["request"],
       "narration": "发货方在窗口内一次发齐四件。",
       "values": {
-        "id": "shipment-receipt-2026-09-01120000",
-        "confirmed_at": "2026-09-01T12:00:00Z",
-        "shipped_quantity": 4
+        "id": "shipment-receipt-2026-09-01120000"
       }
     }
   ]
