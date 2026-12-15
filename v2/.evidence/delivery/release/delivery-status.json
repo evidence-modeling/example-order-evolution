@@ -1,0 +1,29 @@
+{
+  "issues": [
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.124bac64-0ee6-5390-a871-541288253a81",
+      "message": "角色「订货方」虽有权执行 /orders/{contractId}/batch-shipments，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "124bac64-0ee6-5390-a871-541288253a81"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.45e0a669-c0d6-5cad-acd8-ccdfd85aa693",
+      "message": "角色「订货方」虽有权执行 /orders/{contractId}/shipment，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "45e0a669-c0d6-5cad-acd8-ccdfd85aa693"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign.c63680de-e3a5-53fb-a5ed-fc6791d94f58",
+      "message": "角色「发货方」虽有权执行 /orders，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "c63680de-e3a5-53fb-a5ed-fc6791d94f58"
+    }
+  ],
+  "modelDigest": "sha256:1dbdf396b321c7cd1ac743c48c1a7d903fdacf00dd1fb0e76b468f18026549bc",
+  "modelId": "order-evolution",
+  "pendingAssumptions": [],
+  "status": "synced"
+}
