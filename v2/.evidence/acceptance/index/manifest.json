@@ -20,7 +20,7 @@
   "model": {
     "id": "order-evolution",
     "name": "订单履约演进",
-    "digest": "sha256:1dbdf396b321c7cd1ac743c48c1a7d903fdacf00dd1fb0e76b468f18026549bc",
+    "digest": "sha256:945f4004735df6455275dbc39a34b55146dcce157c7873ee556a000d2f857f50",
     "mediaType": "application/hal+json"
   },
   "env": {

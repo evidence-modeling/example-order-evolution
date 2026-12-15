@@ -219,7 +219,7 @@
   "collection.bru": "5218032511bb43a76fa41f0e19da1de085cde4888d52674ad5bc81a924f834b0",
   "environments/test.bru": "0fc53991efc46cc8bf7447cbc45702a0b36bc92bdea0df3b80038a351be985e9",
   "evidence-acceptance.json": "1d9e30e97504311f64c7aa83dbe58c40dd79d0e4fddab7fcaa5a65ce15fbc703",
-  "index/manifest.json": "6d0df70cfa0fdab50aac27ce23ee73771cb20fca91146575ba2d32b313c96d9a",
+  "index/manifest.json": "34855b086f388263810e6b4cda4e3f53a8ebd84673a708dff724c47913138a2f",
   "index/slices/confirmConfirmationBatchShipment.json": "2de2acb384dbc561caa1130538937d663c570af4b14dee89bc1eeeeb428e344d",
   "index/slices/confirmConfirmationShipment.json": "c3c46c4c7648f3f82d6800e0000821769b92a6de549a25960e3bc7449bc9cc9b",
   "index/slices/ledgerRequestBatchShipment.json": "e5ae1e070a6c848d6a24f982d8eb1b32f7b19a7bf15a5351064a772aa744efb2",
