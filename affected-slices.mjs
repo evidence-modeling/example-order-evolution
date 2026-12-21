@@ -49,15 +49,18 @@ function checkOpenApi(file, byteDigest) {
 function snapshot(revision) {
   const delivery = join(revision, '.evidence/delivery');
   const file = join(delivery, 'implementation/manifest.json');
-  const { kind, schemaVersion, source, data } = readJson(file);
+  const manifest = readJson(file);
+  const { kind, source, data } = manifest;
   assert.ok(
     kind === 'ImplementationManifest' &&
-      schemaVersion === 2 &&
+      Object.keys(manifest).length === 3 &&
+      Object.hasOwn(manifest, 'source') &&
+      Object.hasOwn(manifest, 'data') &&
       source?.modelId &&
-      data?.sliceVersion === 2 &&
-      data.openApiBase === 'release-root' &&
-      data.openApi?.file === 'openapi.json',
-    `${file}: expected ImplementationManifest v2 for a published revision`,
+      !Object.hasOwn(data ?? {}, 'sliceVersion') &&
+      data?.openApiBase === 'release-root' &&
+      data?.openApi?.file === 'openapi.json',
+    `${file}: expected current ImplementationManifest for a published revision`,
   );
   checkOpenApi(
     join(delivery, 'release', data.openApi.file),

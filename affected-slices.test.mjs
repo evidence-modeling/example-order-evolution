@@ -73,10 +73,8 @@ function fixture(t) {
     });
     write(revision, 'implementation/manifest.json', {
       kind: 'ImplementationManifest',
-      schemaVersion: 2,
       source: { modelId },
       data: {
-        sliceVersion: 2,
         openApiBase: 'release-root',
         openApi: { file: 'openapi.json', byteDigest },
         slices,
