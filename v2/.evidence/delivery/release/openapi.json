@@ -1,166 +1,1445 @@
 {
   "components": {
     "examples": {
-      "route_confirm_confirmation_batch-shipment_member-batches_sent-one_1_01faa0d117d9": {
-        "$ref": "./components/examples/route_confirm_confirmation_batch-shipment_member-batches_sent-one_1_01faa0d117d9.json"
-      },
-      "route_confirm_confirmation_batch-shipment_member-batches_sent-one_1_76a4b88c7616": {
-        "$ref": "./components/examples/route_confirm_confirmation_batch-shipment_member-batches_sent-one_1_76a4b88c7616.json"
-      },
-      "route_confirm_confirmation_batch-shipment_member-batches_sent-two_2_40a600084eaf": {
-        "$ref": "./components/examples/route_confirm_confirmation_batch-shipment_member-batches_sent-two_2_40a600084eaf.json"
-      },
-      "route_confirm_confirmation_batch-shipment_member-batches_sent-two_2_af66f656d4bf": {
-        "$ref": "./components/examples/route_confirm_confirmation_batch-shipment_member-batches_sent-two_2_af66f656d4bf.json"
-      },
-      "route_confirm_confirmation_shipment_whole-shipment_shipped_1_1bbf4b2982c1": {
-        "$ref": "./components/examples/route_confirm_confirmation_shipment_whole-shipment_shipped_1_1bbf4b2982c1.json"
-      },
-      "route_confirm_confirmation_shipment_whole-shipment_shipped_1_bcf74c3629b9": {
-        "$ref": "./components/examples/route_confirm_confirmation_shipment_whole-shipment_shipped_1_bcf74c3629b9.json"
-      },
-      "route_ledger_request_batch-shipment_member-batches_batch-one_1_df53ab3076bd": {
-        "$ref": "./components/examples/route_ledger_request_batch-shipment_member-batches_batch-one_1_df53ab3076bd.json"
-      },
-      "route_ledger_request_batch-shipment_member-batches_batch-two_2_18f7302cc503": {
-        "$ref": "./components/examples/route_ledger_request_batch-shipment_member-batches_batch-two_2_18f7302cc503.json"
-      },
-      "route_list_contract_order_member-batches_sign_1_e529cabc127a": {
-        "$ref": "./components/examples/route_list_contract_order_member-batches_sign_1_e529cabc127a.json"
-      },
-      "route_list_contract_order_whole-shipment_sign_2_efb10ace458f": {
-        "$ref": "./components/examples/route_list_contract_order_whole-shipment_sign_2_efb10ace458f.json"
-      },
-      "route_read-from-contract_order_request_shipment_whole-shipment_request_1_be38a34f2d5d": {
-        "$ref": "./components/examples/route_read-from-contract_order_request_shipment_whole-shipment_request_1_be38a34f2d5d.json"
-      },
-      "route_read-from-request_batch-shipment_confirmation_batch-shipment_member-batches_sent-one_1_78a38f03550c": {
-        "$ref": "./components/examples/route_read-from-request_batch-shipment_confirmation_batch-shipment_member-batches_sent-one_1_78a38f03550c.json"
-      },
-      "route_read-from-request_batch-shipment_confirmation_batch-shipment_member-batches_sent-two_2_a15792b082a5": {
-        "$ref": "./components/examples/route_read-from-request_batch-shipment_confirmation_batch-shipment_member-batches_sent-two_2_a15792b082a5.json"
-      },
-      "route_read-from-request_shipment_confirmation_shipment_whole-shipment_shipped_1_97e6735bd702": {
-        "$ref": "./components/examples/route_read-from-request_shipment_confirmation_shipment_whole-shipment_shipped_1_97e6735bd702.json"
-      },
       "route_read_confirmation_batch-shipment_member-batches_sent-one_1": {
-        "$ref": "./components/examples/route_read_confirmation_batch-shipment_member-batches_sent-one_1.json"
-      },
-      "route_read_confirmation_batch-shipment_member-batches_sent-one_1_e854d209760f": {
-        "$ref": "./components/examples/route_read_confirmation_batch-shipment_member-batches_sent-one_1_e854d209760f.json"
+        "description": "发货方签发第一批回执，按九折计 1800 分。",
+        "summary": "member-batches#sent-one",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "batch_quantity": 2,
+          "batch_total_minor": 1800,
+          "confirmed_at": "2026-09-01T11:00:00Z",
+          "id": "batch-shipment-receipt-2026-09-01110000"
+        }
       },
       "route_read_confirmation_batch-shipment_member-batches_sent-two_2": {
-        "$ref": "./components/examples/route_read_confirmation_batch-shipment_member-batches_sent-two_2.json"
-      },
-      "route_read_confirmation_batch-shipment_member-batches_sent-two_2_f130e74b1807": {
-        "$ref": "./components/examples/route_read_confirmation_batch-shipment_member-batches_sent-two_2_f130e74b1807.json"
+        "description": "发货方签发第二批回执，两批共四件。",
+        "summary": "member-batches#sent-two",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "batch_quantity": 2,
+          "batch_total_minor": 1800,
+          "confirmed_at": "2026-09-02T10:00:00Z",
+          "id": "batch-shipment-receipt-2026-09-02100000"
+        }
       },
       "route_read_confirmation_shipment_whole-shipment_shipped_1": {
-        "$ref": "./components/examples/route_read_confirmation_shipment_whole-shipment_shipped_1.json"
-      },
-      "route_read_confirmation_shipment_whole-shipment_shipped_1_f966a797634e": {
-        "$ref": "./components/examples/route_read_confirmation_shipment_whole-shipment_shipped_1_f966a797634e.json"
+        "description": "发货方在窗口内一次发齐四件。",
+        "summary": "whole-shipment#shipped",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/shipment-confirmations/{shipmentConfirmationId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "confirmed_at": "2026-09-01T12:00:00Z",
+          "id": "shipment-receipt-2026-09-01120000",
+          "shipped_quantity": 4
+        }
       },
       "route_read_contract_order_member-batches_sign_1": {
-        "$ref": "./components/examples/route_read_contract_order_member-batches_sign_1.json"
-      },
-      "route_read_contract_order_member-batches_sign_1_7c2365020f03": {
-        "$ref": "./components/examples/route_read_contract_order_member-batches_sign_1_7c2365020f03.json"
+        "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+        "summary": "member-batches#sign",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/orders/{contractId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "id": "order-2026-09-01080000",
+          "quantity": 4,
+          "signed_at": "2026-09-01T08:00:00Z",
+          "total_minor": 3800,
+          "unit_price_minor": 1000
+        }
       },
       "route_read_contract_order_whole-shipment_sign_2": {
-        "$ref": "./components/examples/route_read_contract_order_whole-shipment_sign_2.json"
-      },
-      "route_read_contract_order_whole-shipment_sign_2_5edc09ec00bb": {
-        "$ref": "./components/examples/route_read_contract_order_whole-shipment_sign_2_5edc09ec00bb.json"
+        "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+        "summary": "whole-shipment#sign",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/orders/{contractId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "id": "order-2026-09-01090000",
+          "quantity": 4,
+          "signed_at": "2026-09-01T09:00:00Z",
+          "total_minor": 3800,
+          "unit_price_minor": 1000
+        }
       },
       "route_read_request_batch-shipment_member-batches_batch-one_1": {
-        "$ref": "./components/examples/route_read_request_batch-shipment_member-batches_batch-one_1.json"
-      },
-      "route_read_request_batch-shipment_member-batches_batch-one_1_ace3e6e110e7": {
-        "$ref": "./components/examples/route_read_request_batch-shipment_member-batches_batch-one_1_ace3e6e110e7.json"
+        "description": "会员申请先发两件。",
+        "summary": "member-batches#batch-one",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "batch_quantity": 2,
+          "expired_at": "2026-09-02T10:00:00Z",
+          "id": "batch-shipment-request-2026-09-01100000",
+          "membership": "member",
+          "started_at": "2026-09-01T10:00:00Z"
+        }
       },
       "route_read_request_batch-shipment_member-batches_batch-two_2": {
-        "$ref": "./components/examples/route_read_request_batch-shipment_member-batches_batch-two_2.json"
-      },
-      "route_read_request_batch-shipment_member-batches_batch-two_2_531831680072": {
-        "$ref": "./components/examples/route_read_request_batch-shipment_member-batches_batch-two_2_531831680072.json"
+        "description": "会员申请发送剩余两件。",
+        "summary": "member-batches#batch-two",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "batch_quantity": 2,
+          "expired_at": "2026-09-03T09:00:00Z",
+          "id": "batch-shipment-request-2026-09-02090000",
+          "membership": "member",
+          "started_at": "2026-09-02T09:00:00Z"
+        }
       },
       "route_read_request_shipment_whole-shipment_request_1": {
-        "$ref": "./components/examples/route_read_request_shipment_whole-shipment_request_1.json"
-      },
-      "route_read_request_shipment_whole-shipment_request_1_ae915cf8dd04": {
-        "$ref": "./components/examples/route_read_request_shipment_whole-shipment_request_1_ae915cf8dd04.json"
-      },
-      "route_request_request_batch-shipment_member-batches_batch-one_1_5bff51e5f4bf": {
-        "$ref": "./components/examples/route_request_request_batch-shipment_member-batches_batch-one_1_5bff51e5f4bf.json"
-      },
-      "route_request_request_batch-shipment_member-batches_batch-one_1_c41046b78d62": {
-        "$ref": "./components/examples/route_request_request_batch-shipment_member-batches_batch-one_1_c41046b78d62.json"
-      },
-      "route_request_request_batch-shipment_member-batches_batch-two_2_5d30810d17f8": {
-        "$ref": "./components/examples/route_request_request_batch-shipment_member-batches_batch-two_2_5d30810d17f8.json"
-      },
-      "route_request_request_batch-shipment_member-batches_batch-two_2_f82b1112ebaf": {
-        "$ref": "./components/examples/route_request_request_batch-shipment_member-batches_batch-two_2_f82b1112ebaf.json"
-      },
-      "route_request_request_shipment_whole-shipment_request_1_17e17d7a012e": {
-        "$ref": "./components/examples/route_request_request_shipment_whole-shipment_request_1_17e17d7a012e.json"
-      },
-      "route_request_request_shipment_whole-shipment_request_1_972e1c705ba7": {
-        "$ref": "./components/examples/route_request_request_shipment_whole-shipment_request_1_972e1c705ba7.json"
-      },
-      "route_sign_contract_order_member-batches_sign_1_20b9c346c759": {
-        "$ref": "./components/examples/route_sign_contract_order_member-batches_sign_1_20b9c346c759.json"
-      },
-      "route_sign_contract_order_member-batches_sign_1_f71835ca7cc0": {
-        "$ref": "./components/examples/route_sign_contract_order_member-batches_sign_1_f71835ca7cc0.json"
-      },
-      "route_sign_contract_order_whole-shipment_sign_2_5a3eb40e2929": {
-        "$ref": "./components/examples/route_sign_contract_order_whole-shipment_sign_2_5a3eb40e2929.json"
-      },
-      "route_sign_contract_order_whole-shipment_sign_2_678c6e481259": {
-        "$ref": "./components/examples/route_sign_contract_order_whole-shipment_sign_2_678c6e481259.json"
+        "description": "订货方按照订单申请整单发货。",
+        "summary": "whole-shipment#request",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/shipment-requests/{shipmentRequestId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "expired_at": "2026-09-02T10:00:00Z",
+          "id": "shipment-request-2026-09-01100000",
+          "started_at": "2026-09-01T10:00:00Z"
+        }
       }
     },
     "schemas": {
       "ApiRoot": {
-        "$ref": "./components/schemas/ApiRoot.json"
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "properties": {
+              "collection": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "curies": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "deprecation": {
+                      "type": "string"
+                    },
+                    "href": {
+                      "type": "string"
+                    },
+                    "hreflang": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "profile": {
+                      "type": "string"
+                    },
+                    "templated": {
+                      "enum": [
+                        true
+                      ],
+                      "type": "boolean"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "href",
+                    "templated",
+                    "name"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "ev:orders": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "ev:sign-order": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "self": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "service-desc": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "service-doc": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "start": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "status": {
+                "$ref": "#/components/schemas/HALLink"
+              }
+            },
+            "required": [
+              "self",
+              "service-desc"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "_links"
+        ],
+        "type": "object"
       },
       "HALLink": {
-        "$ref": "./components/schemas/HALLink.json"
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
       },
       "HALLinks": {
-        "$ref": "./components/schemas/HALLinks.json"
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "collection": {
+            "$ref": "#/components/schemas/HALLink"
+          },
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          },
+          "start": {
+            "$ref": "#/components/schemas/HALLink"
+          },
+          "status": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
       },
       "ProblemDetails": {
-        "$ref": "./components/schemas/ProblemDetails.json"
+        "properties": {
+          "_links": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "deprecation": {
+                      "type": "string"
+                    },
+                    "href": {
+                      "type": "string"
+                    },
+                    "hreflang": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "profile": {
+                      "type": "string"
+                    },
+                    "templated": {
+                      "type": "boolean"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "href"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "type": "object"
+          },
+          "capabilityRef": {
+            "additionalProperties": false,
+            "properties": {
+              "errorCode": {
+                "type": "string"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "roleRef": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roleRef",
+              "operation"
+            ],
+            "type": "object"
+          },
+          "code": {
+            "enum": [
+              "route.missing",
+              "route.methodNotAllowed",
+              "request.malformed",
+              "request.notAcceptable",
+              "request.preconditionFailed",
+              "auth.unauthenticated",
+              "role.forbidden",
+              "resource.missing",
+              "input.invalid",
+              "input.forbiddenField",
+              "guard.rejected",
+              "invariant.violated",
+              "derivation.failed",
+              "state.conflict",
+              "idempotency.conflict",
+              "capability.missingProvider",
+              "capability.rejected",
+              "capability.contractViolation",
+              "internal.error"
+            ],
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "errors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "pointer": {
+                  "pattern": "^(?:\\/(?:[^~/]|~[01])*)*$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pointer",
+                "code"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "failedRuleRef": {
+            "type": "string"
+          },
+          "instance": {
+            "format": "uri-reference",
+            "type": "string"
+          },
+          "status": {
+            "maximum": 599,
+            "minimum": 400,
+            "type": "integer"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code"
+        ],
+        "type": "object"
       },
       "confirmation_batch-shipment": {
-        "$ref": "./components/schemas/confirmation_batch-shipment.json"
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "batch_quantity": 2,
+            "batch_total_minor": 1800,
+            "confirmed_at": "2026-09-01T11:00:00Z",
+            "id": "batch-shipment-receipt-2026-09-01110000"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "batch_quantity": 2,
+            "batch_total_minor": 1800,
+            "confirmed_at": "2026-09-02T10:00:00Z",
+            "id": "batch-shipment-receipt-2026-09-02100000"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "batch_quantity": {
+            "description": "本批件数",
+            "readOnly": true,
+            "title": "本批件数",
+            "type": "integer"
+          },
+          "batch_total_minor": {
+            "description": "本批折后金额（分）",
+            "readOnly": true,
+            "title": "本批折后金额（分）",
+            "type": "integer"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "确认时间",
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "title": "凭证编号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "batch_quantity",
+          "batch_total_minor",
+          "_links"
+        ],
+        "type": "object"
       },
       "confirmation_shipment": {
-        "$ref": "./components/schemas/confirmation_shipment.json"
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/shipment-confirmations/{shipmentConfirmationId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "confirmed_at": "2026-09-01T12:00:00Z",
+            "id": "shipment-receipt-2026-09-01120000",
+            "shipped_quantity": 4
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "确认时间",
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "title": "凭证编号",
+            "type": "string"
+          },
+          "shipped_quantity": {
+            "description": "发货件数",
+            "readOnly": true,
+            "title": "发货件数",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "shipped_quantity",
+          "_links"
+        ],
+        "type": "object"
       },
       "contract_order": {
-        "$ref": "./components/schemas/contract_order.json"
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/orders/{contractId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "id": "order-2026-09-01080000",
+            "quantity": 4,
+            "signed_at": "2026-09-01T08:00:00Z",
+            "total_minor": 3800,
+            "unit_price_minor": 1000
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/orders/{contractId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "id": "order-2026-09-01090000",
+            "quantity": 4,
+            "signed_at": "2026-09-01T09:00:00Z",
+            "total_minor": 3800,
+            "unit_price_minor": 1000
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "title": "凭证编号",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "件数",
+            "title": "件数",
+            "type": "integer"
+          },
+          "signed_at": {
+            "description": "签订时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "签订时间",
+            "type": "string"
+          },
+          "total_minor": {
+            "description": "标准折扣后总价（分）",
+            "readOnly": true,
+            "title": "标准折扣后总价（分）",
+            "type": "integer"
+          },
+          "unit_price_minor": {
+            "description": "单价（分）",
+            "title": "单价（分）",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "signed_at",
+          "quantity",
+          "unit_price_minor",
+          "total_minor",
+          "_links"
+        ],
+        "type": "object"
       },
       "contract_orderCollection": {
-        "$ref": "./components/schemas/contract_orderCollection.json"
+        "additionalProperties": false,
+        "properties": {
+          "_embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "ev:orders": {
+                "items": {
+                  "$ref": "#/components/schemas/contract_orderSummary"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "ev:orders"
+            ],
+            "type": "object"
+          },
+          "_links": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "properties": {
+              "collection": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "curies": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "deprecation": {
+                      "type": "string"
+                    },
+                    "href": {
+                      "type": "string"
+                    },
+                    "hreflang": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "profile": {
+                      "type": "string"
+                    },
+                    "templated": {
+                      "enum": [
+                        true
+                      ],
+                      "type": "boolean"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "href",
+                    "templated",
+                    "name"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "first": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "last": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "next": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "prev": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "search": {
+                "additionalProperties": false,
+                "properties": {
+                  "deprecation": {
+                    "type": "string"
+                  },
+                  "href": {
+                    "type": "string"
+                  },
+                  "hreflang": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "profile": {
+                    "type": "string"
+                  },
+                  "templated": {
+                    "enum": [
+                      true
+                    ],
+                    "type": "boolean"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "href",
+                  "templated"
+                ],
+                "type": "object"
+              },
+              "self": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "start": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "status": {
+                "$ref": "#/components/schemas/HALLink"
+              }
+            },
+            "required": [
+              "self",
+              "first",
+              "last",
+              "search"
+            ],
+            "type": "object"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "_embedded",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "type": "object"
       },
       "contract_orderSummary": {
-        "$ref": "./components/schemas/contract_orderSummary.json"
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "title": "凭证编号",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "件数",
+            "title": "件数",
+            "type": "integer"
+          },
+          "signed_at": {
+            "description": "签订时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "签订时间",
+            "type": "string"
+          },
+          "total_minor": {
+            "description": "标准折扣后总价（分）",
+            "readOnly": true,
+            "title": "标准折扣后总价（分）",
+            "type": "integer"
+          },
+          "unit_price_minor": {
+            "description": "单价（分）",
+            "title": "单价（分）",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "id"
+        ],
+        "type": "object"
       },
       "request_batch-shipment": {
-        "$ref": "./components/schemas/request_batch-shipment.json"
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "batch_quantity": 2,
+            "expired_at": "2026-09-02T10:00:00Z",
+            "id": "batch-shipment-request-2026-09-01100000",
+            "membership": "member",
+            "started_at": "2026-09-01T10:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "batch_quantity": 2,
+            "expired_at": "2026-09-03T09:00:00Z",
+            "id": "batch-shipment-request-2026-09-02090000",
+            "membership": "member",
+            "started_at": "2026-09-02T09:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "batch_quantity": {
+            "description": "本批件数",
+            "title": "本批件数",
+            "type": "integer"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "截止时间",
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "title": "凭证编号",
+            "type": "string"
+          },
+          "membership": {
+            "description": "会员等级",
+            "title": "会员等级",
+            "type": "string"
+          },
+          "requestState": {
+            "description": "履约请求当前所处的业务状态",
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "title": "履约请求状态",
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "发起时间",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "batch_quantity",
+          "membership",
+          "_links"
+        ],
+        "type": "object"
       },
       "request_batch-shipmentCollection": {
-        "$ref": "./components/schemas/request_batch-shipmentCollection.json"
+        "additionalProperties": false,
+        "properties": {
+          "_embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "ev:batch-shipments": {
+                "items": {
+                  "$ref": "#/components/schemas/request_batch-shipmentSummary"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "ev:batch-shipments"
+            ],
+            "type": "object"
+          },
+          "_links": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "properties": {
+              "collection": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "curies": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "deprecation": {
+                      "type": "string"
+                    },
+                    "href": {
+                      "type": "string"
+                    },
+                    "hreflang": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "profile": {
+                      "type": "string"
+                    },
+                    "templated": {
+                      "enum": [
+                        true
+                      ],
+                      "type": "boolean"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "href",
+                    "templated",
+                    "name"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "first": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "last": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "next": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "prev": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "search": {
+                "additionalProperties": false,
+                "properties": {
+                  "deprecation": {
+                    "type": "string"
+                  },
+                  "href": {
+                    "type": "string"
+                  },
+                  "hreflang": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "profile": {
+                    "type": "string"
+                  },
+                  "templated": {
+                    "enum": [
+                      true
+                    ],
+                    "type": "boolean"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "href",
+                  "templated"
+                ],
+                "type": "object"
+              },
+              "self": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "start": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "status": {
+                "$ref": "#/components/schemas/HALLink"
+              }
+            },
+            "required": [
+              "self",
+              "first",
+              "last",
+              "search"
+            ],
+            "type": "object"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "_embedded",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "type": "object"
       },
       "request_batch-shipmentSummary": {
-        "$ref": "./components/schemas/request_batch-shipmentSummary.json"
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "batch_quantity": {
+            "description": "本批件数",
+            "title": "本批件数",
+            "type": "integer"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "截止时间",
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "title": "凭证编号",
+            "type": "string"
+          },
+          "requestState": {
+            "description": "履约请求当前所处的业务状态",
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "title": "履约请求状态",
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "发起时间",
+            "type": "string"
+          }
+        },
+        "required": [
+          "_links",
+          "id"
+        ],
+        "type": "object"
       },
       "request_shipment": {
-        "$ref": "./components/schemas/request_shipment.json"
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/shipment-requests/{shipmentRequestId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "expired_at": "2026-09-02T10:00:00Z",
+            "id": "shipment-request-2026-09-01100000",
+            "started_at": "2026-09-01T10:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "截止时间",
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "title": "凭证编号",
+            "type": "string"
+          },
+          "requestState": {
+            "description": "履约请求当前所处的业务状态",
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "title": "履约请求状态",
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "发起时间",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "_links"
+        ],
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -186,37 +1465,4371 @@
   "openapi": "3.1.0",
   "paths": {
     "/": {
-      "$ref": "./paths/root-8a5edab28263.json"
+      "get": {
+        "operationId": "getApiRoot",
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "example": {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "ev:orders": {
+                      "href": "/orders",
+                      "title": "商品订单列表"
+                    },
+                    "ev:sign-order": {
+                      "href": "/orders",
+                      "title": "签署商品订单，双方权责自此成立"
+                    },
+                    "self": {
+                      "href": "/"
+                    },
+                    "service-desc": {
+                      "href": "/openapi.json",
+                      "type": "application/json"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ApiRoot"
+                }
+              }
+            },
+            "description": "发现服务与可用操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "发现服务与可用操作",
+        "tags": [
+          "flow:queries"
+        ]
+      }
     },
     "/batch-shipment-confirmations/{batchShipmentConfirmationId}": {
-      "$ref": "./paths/batch-shipment-confirmations--batchShipmentConfirmationId.json"
+      "get": {
+        "operationId": "readConfirmationBatchShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchShipmentConfirmationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "如果当前表示的 ETag 匹配，则返回 304。",
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "要求资源存在（*）或强验证器匹配，否则返回 412。",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_batch-shipment_member-batches_sent-one_1": {
+                    "description": "发货方签发第一批回执，按九折计 1800 分。",
+                    "summary": "member-batches#sent-one",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                            "name": "request.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "batch_total_minor": 1800,
+                      "confirmed_at": "2026-09-01T11:00:00Z",
+                      "id": "batch-shipment-receipt-2026-09-01110000"
+                    }
+                  },
+                  "route_read_confirmation_batch-shipment_member-batches_sent-two_2": {
+                    "description": "发货方签发第二批回执，两批共四件。",
+                    "summary": "member-batches#sent-two",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                            "name": "request.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "batch_total_minor": 1800,
+                      "confirmed_at": "2026-09-02T10:00:00Z",
+                      "id": "batch-shipment-receipt-2026-09-02100000"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_batch-shipment"
+                }
+              }
+            },
+            "description": "读取资源详情",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "表示未修改；不返回响应体",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Link": {
+                "description": "资源与服务发现链接（RFC 8288）",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "If-Match 前置条件不满足",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
     },
     "/batch-shipment-requests/{batchShipmentRequestId}": {
-      "$ref": "./paths/batch-shipment-requests--batchShipmentRequestId.json"
+      "get": {
+        "operationId": "readRequestBatchShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchShipmentRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_batch-shipment_member-batches_batch-one_1": {
+                    "description": "会员申请先发两件。",
+                    "summary": "member-batches#batch-one",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-batch-shipment": {
+                          "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+                          "title": "登记分批发货回执"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+                            "name": "confirmation.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "name": "confirmation.batch-shipment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "expired_at": "2026-09-02T10:00:00Z",
+                      "id": "batch-shipment-request-2026-09-01100000",
+                      "membership": "member",
+                      "started_at": "2026-09-01T10:00:00Z"
+                    }
+                  },
+                  "route_read_request_batch-shipment_member-batches_batch-two_2": {
+                    "description": "会员申请发送剩余两件。",
+                    "summary": "member-batches#batch-two",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-batch-shipment": {
+                          "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+                          "title": "登记分批发货回执"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+                            "name": "confirmation.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "name": "confirmation.batch-shipment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "expired_at": "2026-09-03T09:00:00Z",
+                      "id": "batch-shipment-request-2026-09-02090000",
+                      "membership": "member",
+                      "started_at": "2026-09-02T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_batch-shipment"
+                }
+              }
+            },
+            "description": "读取资源详情",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
     },
     "/batch-shipment-requests/{batchShipmentRequestId}/confirmation": {
-      "$ref": "./paths/batch-shipment-requests--batchShipmentRequestId--confirmation.json"
+      "get": {
+        "operationId": "read-from-request.batch-shipmentConfirmationBatchShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchShipmentRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "如果当前表示的 ETag 匹配，则返回 304。",
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "要求资源存在（*）或强验证器匹配，否则返回 412。",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read-from-request_batch-shipment_confirmation_batch-shipment_member-batches_sent-one_1": {
+                    "description": "发货方签发第一批回执，按九折计 1800 分。",
+                    "summary": "member-batches#sent-one",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                            "name": "request.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "batch_total_minor": 1800,
+                      "confirmed_at": "2026-09-01T11:00:00Z",
+                      "id": "batch-shipment-receipt-2026-09-01110000"
+                    }
+                  },
+                  "route_read-from-request_batch-shipment_confirmation_batch-shipment_member-batches_sent-two_2": {
+                    "description": "发货方签发第二批回执，两批共四件。",
+                    "summary": "member-batches#sent-two",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                            "name": "request.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "batch_total_minor": 1800,
+                      "confirmed_at": "2026-09-02T10:00:00Z",
+                      "id": "batch-shipment-receipt-2026-09-02100000"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_batch-shipment"
+                }
+              }
+            },
+            "description": "读取资源详情",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "表示未修改；不返回响应体",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Link": {
+                "description": "资源与服务发现链接（RFC 8288）",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "If-Match 前置条件不满足",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      },
+      "post": {
+        "operationId": "confirmConfirmationBatchShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchShipmentRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_confirm_confirmation_batch-shipment_member-batches_sent-one_1": {
+                  "description": "发货方签发第一批回执，按九折计 1800 分。",
+                  "summary": "member-batches#sent-one",
+                  "value": {}
+                },
+                "route_confirm_confirmation_batch-shipment_member-batches_sent-two_2": {
+                  "description": "发货方签发第二批回执，两批共四件。",
+                  "summary": "member-batches#sent-two",
+                  "value": {}
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_confirm_confirmation_batch-shipment_member-batches_sent-one_1": {
+                    "description": "发货方签发第一批回执，按九折计 1800 分。",
+                    "summary": "member-batches#sent-one",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                            "name": "request.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "batch_total_minor": 1800,
+                      "confirmed_at": "2026-09-01T11:00:00Z",
+                      "id": "batch-shipment-receipt-2026-09-01110000"
+                    }
+                  },
+                  "route_confirm_confirmation_batch-shipment_member-batches_sent-two_2": {
+                    "description": "发货方签发第二批回执，两批共四件。",
+                    "summary": "member-batches#sent-two",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                            "name": "request.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "batch_total_minor": 1800,
+                      "confirmed_at": "2026-09-02T10:00:00Z",
+                      "id": "batch-shipment-receipt-2026-09-02100000"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_batch-shipment"
+                }
+              }
+            },
+            "description": "登记分批发货回执",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "请求语法或媒体类型无效",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "业务窗口已关闭或资源状态冲突",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "输入内容或业务角色不成立",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "登记分批发货回执",
+        "tags": [
+          "flow:fulfillment"
+        ]
+      }
     },
     "/orders": {
-      "$ref": "./paths/orders.json"
+      "get": {
+        "operationId": "listContractOrder",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_list_contract_order_member-batches_sign_1": {
+                    "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+                    "summary": "member-batches#sign",
+                    "value": {
+                      "_embedded": {
+                        "ev:orders": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/orders/{contractId}",
+                                "templated": true
+                              },
+                              "start": {
+                                "href": "/"
+                              }
+                            },
+                            "id": "order-2026-09-01080000",
+                            "quantity": 4,
+                            "signed_at": "2026-09-01T08:00:00Z",
+                            "total_minor": 3800,
+                            "unit_price_minor": 1000
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "first": {
+                          "href": "/orders?offset=0&limit=20"
+                        },
+                        "last": {
+                          "href": "/orders?offset=0&limit=20"
+                        },
+                        "search": {
+                          "href": "/orders{?offset,limit}",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/orders"
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "limit": 20,
+                      "offset": 0,
+                      "total": 1
+                    }
+                  },
+                  "route_list_contract_order_whole-shipment_sign_2": {
+                    "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+                    "summary": "whole-shipment#sign",
+                    "value": {
+                      "_embedded": {
+                        "ev:orders": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/orders/{contractId}",
+                                "templated": true
+                              },
+                              "start": {
+                                "href": "/"
+                              }
+                            },
+                            "id": "order-2026-09-01090000",
+                            "quantity": 4,
+                            "signed_at": "2026-09-01T09:00:00Z",
+                            "total_minor": 3800,
+                            "unit_price_minor": 1000
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "first": {
+                          "href": "/orders?offset=0&limit=20"
+                        },
+                        "last": {
+                          "href": "/orders?offset=0&limit=20"
+                        },
+                        "search": {
+                          "href": "/orders{?offset,limit}",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/orders"
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "limit": 20,
+                      "offset": 0,
+                      "total": 1
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_orderCollection"
+                }
+              }
+            },
+            "description": "读取资源集合",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "分页参数无效",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "商品订单列表",
+        "tags": [
+          "flow:queries"
+        ]
+      },
+      "post": {
+        "operationId": "signContractOrder",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_sign_contract_order_member-batches_sign_1": {
+                  "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+                  "summary": "member-batches#sign",
+                  "value": {
+                    "quantity": 4,
+                    "unit_price_minor": 1000
+                  }
+                },
+                "route_sign_contract_order_whole-shipment_sign_2": {
+                  "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+                  "summary": "whole-shipment#sign",
+                  "value": {
+                    "quantity": 4,
+                    "unit_price_minor": 1000
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "quantity": {
+                    "description": "件数",
+                    "title": "件数",
+                    "type": "integer"
+                  },
+                  "unit_price_minor": {
+                    "description": "单价（分）",
+                    "title": "单价（分）",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "quantity",
+                  "unit_price_minor"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_sign_contract_order_member-batches_sign_1": {
+                    "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+                    "summary": "member-batches#sign",
+                    "value": {
+                      "_links": {
+                        "collection": {
+                          "href": "/orders"
+                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-batch-shipments": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "templated": true
+                        },
+                        "ev:child-shipment": {
+                          "href": "/orders/{contractId}/shipment",
+                          "templated": true
+                        },
+                        "ev:request-batch-shipment": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "title": "发起分批发货申请，开启一个有截止时间的履约窗口"
+                        },
+                        "ev:request-shipment": {
+                          "href": "/orders/{contractId}/shipment",
+                          "title": "发起整单发货申请，开启一个有截止时间的履约窗口"
+                        },
+                        "self": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "id": "order-2026-09-01080000",
+                      "quantity": 4,
+                      "signed_at": "2026-09-01T08:00:00Z",
+                      "total_minor": 3800,
+                      "unit_price_minor": 1000
+                    }
+                  },
+                  "route_sign_contract_order_whole-shipment_sign_2": {
+                    "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+                    "summary": "whole-shipment#sign",
+                    "value": {
+                      "_links": {
+                        "collection": {
+                          "href": "/orders"
+                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-batch-shipments": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "templated": true
+                        },
+                        "ev:child-shipment": {
+                          "href": "/orders/{contractId}/shipment",
+                          "templated": true
+                        },
+                        "ev:request-batch-shipment": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "title": "发起分批发货申请，开启一个有截止时间的履约窗口"
+                        },
+                        "ev:request-shipment": {
+                          "href": "/orders/{contractId}/shipment",
+                          "title": "发起整单发货申请，开启一个有截止时间的履约窗口"
+                        },
+                        "self": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "id": "order-2026-09-01090000",
+                      "quantity": 4,
+                      "signed_at": "2026-09-01T09:00:00Z",
+                      "total_minor": 3800,
+                      "unit_price_minor": 1000
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_order"
+                }
+              }
+            },
+            "description": "签署商品订单，双方权责自此成立",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "请求语法或媒体类型无效",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "业务窗口已关闭或资源状态冲突",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "输入内容或业务角色不成立",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "签署商品订单，双方权责自此成立",
+        "tags": [
+          "flow:signing"
+        ]
+      }
     },
     "/orders/{contractId}": {
-      "$ref": "./paths/orders--contractId.json"
+      "get": {
+        "operationId": "readContractOrder",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_contract_order_member-batches_sign_1": {
+                    "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+                    "summary": "member-batches#sign",
+                    "value": {
+                      "_links": {
+                        "collection": {
+                          "href": "/orders"
+                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-batch-shipments": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "templated": true
+                        },
+                        "ev:child-shipment": {
+                          "href": "/orders/{contractId}/shipment",
+                          "templated": true
+                        },
+                        "ev:request-batch-shipment": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "title": "发起分批发货申请，开启一个有截止时间的履约窗口"
+                        },
+                        "ev:request-shipment": {
+                          "href": "/orders/{contractId}/shipment",
+                          "title": "发起整单发货申请，开启一个有截止时间的履约窗口"
+                        },
+                        "self": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "id": "order-2026-09-01080000",
+                      "quantity": 4,
+                      "signed_at": "2026-09-01T08:00:00Z",
+                      "total_minor": 3800,
+                      "unit_price_minor": 1000
+                    }
+                  },
+                  "route_read_contract_order_whole-shipment_sign_2": {
+                    "description": "订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。",
+                    "summary": "whole-shipment#sign",
+                    "value": {
+                      "_links": {
+                        "collection": {
+                          "href": "/orders"
+                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-batch-shipments": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "templated": true
+                        },
+                        "ev:child-shipment": {
+                          "href": "/orders/{contractId}/shipment",
+                          "templated": true
+                        },
+                        "ev:request-batch-shipment": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "title": "发起分批发货申请，开启一个有截止时间的履约窗口"
+                        },
+                        "ev:request-shipment": {
+                          "href": "/orders/{contractId}/shipment",
+                          "title": "发起整单发货申请，开启一个有截止时间的履约窗口"
+                        },
+                        "self": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "id": "order-2026-09-01090000",
+                      "quantity": 4,
+                      "signed_at": "2026-09-01T09:00:00Z",
+                      "total_minor": 3800,
+                      "unit_price_minor": 1000
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_order"
+                }
+              }
+            },
+            "description": "读取资源详情",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
     },
     "/orders/{contractId}/batch-shipments": {
-      "$ref": "./paths/orders--contractId--batch-shipments.json"
+      "get": {
+        "operationId": "ledgerRequestBatchShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_ledger_request_batch-shipment_member-batches_batch-one_1": {
+                    "description": "会员申请先发两件。",
+                    "summary": "member-batches#batch-one",
+                    "value": {
+                      "_embedded": {
+                        "ev:batch-shipments": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                                "templated": true
+                              },
+                              "start": {
+                                "href": "/"
+                              }
+                            },
+                            "batch_quantity": 2,
+                            "expired_at": "2026-09-02T10:00:00Z",
+                            "id": "batch-shipment-request-2026-09-01100000",
+                            "started_at": "2026-09-01T10:00:00Z"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "first": {
+                          "href": "/orders/{contractId}/batch-shipments?offset=0&limit=20",
+                          "templated": true
+                        },
+                        "last": {
+                          "href": "/orders/{contractId}/batch-shipments?offset=0&limit=20",
+                          "templated": true
+                        },
+                        "search": {
+                          "href": "/orders/{contractId}/batch-shipments{?offset,limit}",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "limit": 20,
+                      "offset": 0,
+                      "total": 1
+                    }
+                  },
+                  "route_ledger_request_batch-shipment_member-batches_batch-two_2": {
+                    "description": "会员申请发送剩余两件。",
+                    "summary": "member-batches#batch-two",
+                    "value": {
+                      "_embedded": {
+                        "ev:batch-shipments": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                                "templated": true
+                              },
+                              "start": {
+                                "href": "/"
+                              }
+                            },
+                            "batch_quantity": 2,
+                            "expired_at": "2026-09-03T09:00:00Z",
+                            "id": "batch-shipment-request-2026-09-02090000",
+                            "started_at": "2026-09-02T09:00:00Z"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "first": {
+                          "href": "/orders/{contractId}/batch-shipments?offset=0&limit=20",
+                          "templated": true
+                        },
+                        "last": {
+                          "href": "/orders/{contractId}/batch-shipments?offset=0&limit=20",
+                          "templated": true
+                        },
+                        "search": {
+                          "href": "/orders/{contractId}/batch-shipments{?offset,limit}",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/orders/{contractId}/batch-shipments",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "limit": 20,
+                      "offset": 0,
+                      "total": 1
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_batch-shipmentCollection"
+                }
+              }
+            },
+            "description": "读取资源集合",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "分页参数无效",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源集合",
+        "tags": [
+          "flow:queries"
+        ]
+      },
+      "post": {
+        "operationId": "requestRequestBatchShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_request_request_batch-shipment_member-batches_batch-one_1": {
+                  "description": "会员申请先发两件。",
+                  "summary": "member-batches#batch-one",
+                  "value": {
+                    "batch_quantity": 2,
+                    "membership": "member"
+                  }
+                },
+                "route_request_request_batch-shipment_member-batches_batch-two_2": {
+                  "description": "会员申请发送剩余两件。",
+                  "summary": "member-batches#batch-two",
+                  "value": {
+                    "batch_quantity": 2,
+                    "membership": "member"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "batch_quantity": {
+                    "description": "本批件数",
+                    "title": "本批件数",
+                    "type": "integer"
+                  },
+                  "membership": {
+                    "description": "会员等级",
+                    "title": "会员等级",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "batch_quantity",
+                  "membership"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_request_request_batch-shipment_member-batches_batch-one_1": {
+                    "description": "会员申请先发两件。",
+                    "summary": "member-batches#batch-one",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-batch-shipment": {
+                          "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+                          "title": "登记分批发货回执"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+                            "name": "confirmation.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "name": "confirmation.batch-shipment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "expired_at": "2026-09-02T10:00:00Z",
+                      "id": "batch-shipment-request-2026-09-01100000",
+                      "membership": "member",
+                      "started_at": "2026-09-01T10:00:00Z"
+                    }
+                  },
+                  "route_request_request_batch-shipment_member-batches_batch-two_2": {
+                    "description": "会员申请发送剩余两件。",
+                    "summary": "member-batches#batch-two",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-batch-shipment": {
+                          "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+                          "title": "登记分批发货回执"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/batch-shipment-requests/{batchShipmentRequestId}/confirmation",
+                            "name": "confirmation.batch-shipment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/batch-shipment-confirmations/{batchShipmentConfirmationId}",
+                          "name": "confirmation.batch-shipment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/batch-shipment-requests/{batchShipmentRequestId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "batch_quantity": 2,
+                      "expired_at": "2026-09-03T09:00:00Z",
+                      "id": "batch-shipment-request-2026-09-02090000",
+                      "membership": "member",
+                      "started_at": "2026-09-02T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_batch-shipment"
+                }
+              }
+            },
+            "description": "发起分批发货申请，开启一个有截止时间的履约窗口",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "请求语法或媒体类型无效",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "业务窗口已关闭或资源状态冲突",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "输入内容或业务角色不成立",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "发起分批发货申请，开启一个有截止时间的履约窗口",
+        "tags": [
+          "flow:fulfillment"
+        ]
+      }
     },
     "/orders/{contractId}/shipment": {
-      "$ref": "./paths/orders--contractId--shipment.json"
+      "get": {
+        "operationId": "read-from-contract.orderRequestShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read-from-contract_order_request_shipment_whole-shipment_request_1": {
+                    "description": "订货方按照订单申请整单发货。",
+                    "summary": "whole-shipment#request",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-shipment": {
+                          "href": "/orders/{contractId}/shipment/confirmation",
+                          "title": "登记整单发货回执"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/orders/{contractId}/shipment/confirmation",
+                            "name": "confirmation.shipment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/shipment-confirmations/{shipmentConfirmationId}",
+                          "name": "confirmation.shipment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/shipment-requests/{shipmentRequestId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "expired_at": "2026-09-02T10:00:00Z",
+                      "id": "shipment-request-2026-09-01100000",
+                      "started_at": "2026-09-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_shipment"
+                }
+              }
+            },
+            "description": "读取资源详情",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      },
+      "post": {
+        "operationId": "requestRequestShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_request_request_shipment_whole-shipment_request_1": {
+                  "description": "订货方按照订单申请整单发货。",
+                  "summary": "whole-shipment#request",
+                  "value": {}
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_request_request_shipment_whole-shipment_request_1": {
+                    "description": "订货方按照订单申请整单发货。",
+                    "summary": "whole-shipment#request",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-shipment": {
+                          "href": "/orders/{contractId}/shipment/confirmation",
+                          "title": "登记整单发货回执"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/orders/{contractId}/shipment/confirmation",
+                            "name": "confirmation.shipment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/shipment-confirmations/{shipmentConfirmationId}",
+                          "name": "confirmation.shipment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/shipment-requests/{shipmentRequestId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "expired_at": "2026-09-02T10:00:00Z",
+                      "id": "shipment-request-2026-09-01100000",
+                      "started_at": "2026-09-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_shipment"
+                }
+              }
+            },
+            "description": "发起整单发货申请，开启一个有截止时间的履约窗口",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "请求语法或媒体类型无效",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "业务窗口已关闭或资源状态冲突",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "输入内容或业务角色不成立",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "发起整单发货申请，开启一个有截止时间的履约窗口",
+        "tags": [
+          "flow:fulfillment"
+        ]
+      }
     },
     "/orders/{contractId}/shipment/confirmation": {
-      "$ref": "./paths/orders--contractId--shipment--confirmation.json"
+      "get": {
+        "operationId": "read-from-request.shipmentConfirmationShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "如果当前表示的 ETag 匹配，则返回 304。",
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "要求资源存在（*）或强验证器匹配，否则返回 412。",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read-from-request_shipment_confirmation_shipment_whole-shipment_shipped_1": {
+                    "description": "发货方在窗口内一次发齐四件。",
+                    "summary": "whole-shipment#shipped",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/shipment-requests/{shipmentRequestId}",
+                            "name": "request.shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/shipment-confirmations/{shipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "confirmed_at": "2026-09-01T12:00:00Z",
+                      "id": "shipment-receipt-2026-09-01120000",
+                      "shipped_quantity": 4
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_shipment"
+                }
+              }
+            },
+            "description": "读取资源详情",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "表示未修改；不返回响应体",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Link": {
+                "description": "资源与服务发现链接（RFC 8288）",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "If-Match 前置条件不满足",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      },
+      "post": {
+        "operationId": "confirmConfirmationShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_confirm_confirmation_shipment_whole-shipment_shipped_1": {
+                  "description": "发货方在窗口内一次发齐四件。",
+                  "summary": "whole-shipment#shipped",
+                  "value": {}
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_confirm_confirmation_shipment_whole-shipment_shipped_1": {
+                    "description": "发货方在窗口内一次发齐四件。",
+                    "summary": "whole-shipment#shipped",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/shipment-requests/{shipmentRequestId}",
+                            "name": "request.shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/shipment-confirmations/{shipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "confirmed_at": "2026-09-01T12:00:00Z",
+                      "id": "shipment-receipt-2026-09-01120000",
+                      "shipped_quantity": 4
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_shipment"
+                }
+              }
+            },
+            "description": "登记整单发货回执",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "请求语法或媒体类型无效",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "业务窗口已关闭或资源状态冲突",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "输入内容或业务角色不成立",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "登记整单发货回执",
+        "tags": [
+          "flow:fulfillment"
+        ]
+      }
     },
     "/shipment-confirmations/{shipmentConfirmationId}": {
-      "$ref": "./paths/shipment-confirmations--shipmentConfirmationId.json"
+      "get": {
+        "operationId": "readConfirmationShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipmentConfirmationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "如果当前表示的 ETag 匹配，则返回 304。",
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "要求资源存在（*）或强验证器匹配，否则返回 412。",
+            "in": "header",
+            "name": "If-Match",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_shipment_whole-shipment_shipped_1": {
+                    "description": "发货方在窗口内一次发齐四件。",
+                    "summary": "whole-shipment#shipped",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/shipment-requests/{shipmentRequestId}",
+                            "name": "request.shipment",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/shipment-confirmations/{shipmentConfirmationId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "confirmed_at": "2026-09-01T12:00:00Z",
+                      "id": "shipment-receipt-2026-09-01120000",
+                      "shipped_quantity": 4
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_shipment"
+                }
+              }
+            },
+            "description": "读取资源详情",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "表示未修改；不返回响应体",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Link": {
+                "description": "资源与服务发现链接（RFC 8288）",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "If-Match 前置条件不满足",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
     },
     "/shipment-requests/{shipmentRequestId}": {
-      "$ref": "./paths/shipment-requests--shipmentRequestId.json"
+      "get": {
+        "operationId": "readRequestShipment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipmentRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_shipment_whole-shipment_request_1": {
+                    "description": "订货方按照订单申请整单发货。",
+                    "summary": "whole-shipment#request",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-shipment": {
+                          "href": "/orders/{contractId}/shipment/confirmation",
+                          "title": "登记整单发货回执"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/orders/{contractId}/shipment/confirmation",
+                            "name": "confirmation.shipment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/orders/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/shipment-confirmations/{shipmentConfirmationId}",
+                          "name": "confirmation.shipment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/shipment-requests/{shipmentRequestId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "expired_at": "2026-09-02T10:00:00Z",
+                      "id": "shipment-request-2026-09-01100000",
+                      "started_at": "2026-09-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_shipment"
+                }
+              }
+            },
+            "description": "读取资源详情",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Cache-Control": {
+                "description": "当前业务表示的缓存策略。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "缺少有效的认证凭据",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "资源不存在",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "该资源不支持此方法",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "不支持请求的响应媒体类型",
+            "headers": {
+              "Allow": {
+                "description": "资源支持的 HTTP 方法",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ActorHeader": [],
+            "RoleHeader": []
+          }
+        ],
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
     }
   },
   "tags": [

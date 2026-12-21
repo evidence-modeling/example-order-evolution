@@ -20,7 +20,7 @@
 
 2026年9月1日 08:00 UTC · 订货方（零售客户） → 发货方（零售商）
 
-[`signContractOrder`](../delivery/release/paths/orders.json#/post) · `ev:sign-order`
+[`signContractOrder`](../delivery/release/openapi.json#/paths/~1orders/post) · `ev:sign-order`
 
 订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。
 
@@ -37,7 +37,7 @@
 
 2026年9月1日 10:00 UTC · 订货方（零售客户） → 发货方（零售商）
 
-[`requestRequestBatchShipment`](../delivery/release/paths/orders--contractId--batch-shipments.json#/post) · `ev:request-batch-shipment`
+[`requestRequestBatchShipment`](../delivery/release/openapi.json#/paths/~1orders~1%7BcontractId%7D~1batch-shipments/post) · `ev:request-batch-shipment`
 
 - **承接第 1 步**：订货方签署《商品订单》
 
@@ -56,7 +56,7 @@
 
 2026年9月1日 11:00 UTC · 发货方（零售商） → 订货方（零售客户）
 
-[`confirmConfirmationBatchShipment`](../delivery/release/paths/batch-shipment-requests--batchShipmentRequestId--confirmation.json#/post) · `ev:confirm-batch-shipment`
+[`confirmConfirmationBatchShipment`](../delivery/release/openapi.json#/paths/~1batch-shipment-requests~1%7BbatchShipmentRequestId%7D~1confirmation/post) · `ev:confirm-batch-shipment`
 
 - **承接第 2 步**：订货方发起《分批发货申请》
 
@@ -72,7 +72,7 @@
 
 2026年9月2日 09:00 UTC · 订货方（零售客户） → 发货方（零售商）
 
-[`requestRequestBatchShipment`](../delivery/release/paths/orders--contractId--batch-shipments.json#/post) · `ev:request-batch-shipment`
+[`requestRequestBatchShipment`](../delivery/release/openapi.json#/paths/~1orders~1%7BcontractId%7D~1batch-shipments/post) · `ev:request-batch-shipment`
 
 - **承接第 1 步**：订货方签署《商品订单》
 
@@ -91,7 +91,7 @@
 
 2026年9月2日 10:00 UTC · 发货方（零售商） → 订货方（零售客户）
 
-[`confirmConfirmationBatchShipment`](../delivery/release/paths/batch-shipment-requests--batchShipmentRequestId--confirmation.json#/post) · `ev:confirm-batch-shipment`
+[`confirmConfirmationBatchShipment`](../delivery/release/openapi.json#/paths/~1batch-shipment-requests~1%7BbatchShipmentRequestId%7D~1confirmation/post) · `ev:confirm-batch-shipment`
 
 - **承接第 4 步**：订货方发起《分批发货申请》
 
@@ -113,7 +113,7 @@
 
 2026年9月1日 09:00 UTC · 订货方（零售客户） → 发货方（零售商）
 
-[`signContractOrder`](../delivery/release/paths/orders.json#/post) · `ev:sign-order`
+[`signContractOrder`](../delivery/release/openapi.json#/paths/~1orders/post) · `ev:sign-order`
 
 订货方与发货方签署四件商品的订单。标准折扣后总价为 3800 分。
 
@@ -130,7 +130,7 @@
 
 2026年9月1日 10:00 UTC · 订货方（零售客户） → 发货方（零售商）
 
-[`requestRequestShipment`](../delivery/release/paths/orders--contractId--shipment.json#/post) · `ev:request-shipment`
+[`requestRequestShipment`](../delivery/release/openapi.json#/paths/~1orders~1%7BcontractId%7D~1shipment/post) · `ev:request-shipment`
 
 - **承接第 1 步**：订货方签署《商品订单》
 
@@ -147,7 +147,7 @@
 
 2026年9月1日 12:00 UTC · 发货方（零售商） → 订货方（零售客户）
 
-[`confirmConfirmationShipment`](../delivery/release/paths/orders--contractId--shipment--confirmation.json#/post) · `ev:confirm-shipment`
+[`confirmConfirmationShipment`](../delivery/release/openapi.json#/paths/~1orders~1%7BcontractId%7D~1shipment~1confirmation/post) · `ev:confirm-shipment`
 
 - **承接第 2 步**：订货方发起《整单发货申请》
 
