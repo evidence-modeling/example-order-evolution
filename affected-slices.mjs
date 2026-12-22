@@ -87,60 +87,35 @@ function checkPlan(file, product, source, slices) {
     `${file}: plan slices do not match manifest`,
   );
 
-  const tasks = new Map();
   const taskIds = new Map();
-  const clientObligationIds = new Map();
-  const obligationOwners = new Map();
-  for (const key of slices.keys()) {
-    taskIds.set(key, new Set());
-    clientObligationIds.set(key, new Set());
-  }
+  for (const key of slices.keys()) taskIds.set(key, new Set());
   for (const task of data.tasks) {
     const { taskId, sliceKey, responsibility, obligationRefs } = task;
     const label = `${file}: task ${taskId}`;
     assert.ok(slices.has(sliceKey), `${label} has unknown slice ${sliceKey}`);
-    assert.ok(!tasks.has(taskId), `${label} is duplicated`);
+    assert.ok(!taskIds.get(sliceKey).has(taskId), `${label} is duplicated`);
     assert.equal(
       taskId,
       expectedTaskId(task, label),
       `${label} has invalid identity`,
     );
-    tasks.set(taskId, responsibility);
     taskIds.get(sliceKey).add(taskId);
     assert.ok(
-      Array.isArray(obligationRefs),
+      Array.isArray(obligationRefs) &&
+        (responsibility !== 'client' || obligationRefs.length === 0) &&
+        obligationRefs.every(
+          (ref) => ref.kind === 'acceptance' && isName(ref.obligationId),
+        ),
       `${label} has invalid obligationRefs`,
     );
-    for (const ref of obligationRefs) {
-      if (ref.kind === 'acceptance') continue;
-      assert.ok(
-        ref.kind === 'client' &&
-          typeof ref.clientObligationId === 'string' &&
-          /^client-obligation-[0-9a-f]{64}$/.test(ref.clientObligationId),
-        `${label} has invalid client obligation reference`,
-      );
-      const id = ref.clientObligationId;
-      assert.ok(
-        !obligationOwners.has(id) || obligationOwners.get(id) === sliceKey,
-        `${label} references client obligation ${id} from multiple slices`,
-      );
-      obligationOwners.set(id, sliceKey);
-      clientObligationIds.get(sliceKey).add(id);
-    }
   }
   for (const [key, slice] of slices) {
-    for (const [field, bySlice] of [
-      ['taskIds', taskIds],
-      ['clientObligationIds', clientObligationIds],
-    ]) {
-      assert.deepEqual(
-        identities(slice[field], `${file} ${key} ${field}`),
-        bySlice.get(key),
-        `${file}: ${key} ${field} do not match plan`,
-      );
-    }
+    assert.deepEqual(
+      identities(slice.taskIds, `${file} ${key} taskIds`),
+      taskIds.get(key),
+      `${file}: ${key} taskIds do not match plan`,
+    );
   }
-  return tasks;
 }
 
 function expectedTaskId(task, label) {
@@ -207,11 +182,7 @@ function snapshot(revision) {
       !slices.has(entry.sliceKey),
       `Duplicate slice: ${entry.sliceKey}`,
     );
-    for (const field of [
-      'semanticDigest',
-      'serviceDigest',
-      'verificationDigest',
-    ]) {
+    for (const field of ['semanticDigest', 'verificationDigest']) {
       assert.ok(
         isDigest(entry[field]),
         `${file}: slice ${entry.sliceKey} has missing or invalid ${field}`,
@@ -226,13 +197,13 @@ function snapshot(revision) {
     );
     slices.set(entry.sliceKey, entry);
   }
-  const tasks = checkPlan(
+  checkPlan(
     join(implementation, 'plan.json'),
     data.products?.['implementation.plan'],
     source,
     slices,
   );
-  return { modelId: source.modelId, slices, tasks };
+  return { modelId: source.modelId, slices };
 }
 
 function reverseClosure(slices, roots) {
@@ -273,18 +244,13 @@ const current = after.slices;
 const changed = [];
 const added = [];
 const verificationChanged = [];
-const observationsChanged = new Set();
 for (const [key, entry] of current) {
   const previous = baseline.get(key);
   if (!previous) {
     added.push(key);
     continue;
   }
-  if (previous.semanticDigest !== entry.semanticDigest) {
-    changed.push(key);
-    if (previous.serviceDigest === entry.serviceDigest)
-      observationsChanged.add(key);
-  }
+  if (previous.semanticDigest !== entry.semanticDigest) changed.push(key);
   if (
     previous.verificationDigest !== entry.verificationDigest ||
     !isDeepStrictEqual(previous.toolDigests, entry.toolDigests)
@@ -308,18 +274,10 @@ for (const key of regression)
     regression.add(prerequisite);
 
 const affectedTaskIds = new Set();
-const clientObligationIds = new Set();
-for (const revision of [before, after]) {
+for (const slices of [baseline, current]) {
   for (const key of affected) {
-    const slice = revision.slices.get(key);
-    if (!slice) continue;
-    for (const taskId of slice.taskIds)
-      if (
-        !observationsChanged.has(key) ||
-        revision.tasks.get(taskId) !== 'service'
-      )
-        affectedTaskIds.add(taskId);
-    for (const id of slice.clientObligationIds) clientObligationIds.add(id);
+    const slice = slices.get(key);
+    if (slice) for (const taskId of slice.taskIds) affectedTaskIds.add(taskId);
   }
 }
 
@@ -337,8 +295,6 @@ for (const [label, keys] of [
 console.log(
   JSON.stringify({
     affectedTaskIds: [...affectedTaskIds].sort(),
-    clientObligationIds: [...clientObligationIds].sort(),
     verificationChanged,
-    bindingComparison: { status: 'not-compared' },
   }),
 );

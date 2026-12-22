@@ -19,12 +19,11 @@ const slice = (
   sliceKey,
   dependsOn,
   semanticDigest,
-  serviceDigest: semanticDigest,
   verificationDigest,
   toolDigests: {},
 });
 
-function task(sliceKey, responsibility = 'service', obligationIds = []) {
+function task(sliceKey, responsibility = 'service') {
   const operationRefs = ['write', 'read'];
   const occurrences = [
     { flowId: 'whole', occurrenceId: 'submit' },
@@ -52,10 +51,10 @@ function task(sliceKey, responsibility = 'service', obligationIds = []) {
     scenarioPrerequisites: [],
     resources: [],
     completionCriteria: [],
-    obligationRefs: obligationIds.map((clientObligationId) => ({
-      kind: 'client',
-      clientObligationId,
-    })),
+    obligationRefs:
+      responsibility === 'client'
+        ? []
+        : [{ kind: 'acceptance', obligationId: `${sliceKey}/submit` }],
     gaps: [],
     sources: [],
   };
@@ -122,14 +121,9 @@ function fixture(t) {
       const sliceTasks = tasks.filter(
         ({ sliceKey }) => sliceKey === entry.sliceKey,
       );
-      const obligations = new Set();
-      for (const { obligationRefs } of sliceTasks)
-        for (const { clientObligationId } of obligationRefs)
-          obligations.add(clientObligationId);
       return {
         ...entry,
         taskIds: sliceTasks.map(({ taskId }) => taskId),
-        clientObligationIds: [...obligations],
       };
     });
     const source = {
@@ -198,8 +192,7 @@ test('rejects an OpenAPI replacement before reporting unchanged slices', (t) => 
 test('reports direct, reverse and tool impact without crossing revision edges', (t) => {
   const { publish, run } = fixture(t);
   const stable = slice('prerequisite');
-  const removedObligation = `client-obligation-${'1'.repeat(64)}`;
-  const oldTask = task('removed', 'client', [removedObligation]);
+  const oldTask = task('removed', 'client');
   const oldSlices = [
     slice('removed'),
     slice('old-dependent', ['removed']),
@@ -260,57 +253,28 @@ test('reports direct, reverse and tool impact without crossing revision edges', 
       ].map((key) => task(key).taskId),
       oldTask.taskId,
     ].sort(),
-    clientObligationIds: [removedObligation],
     verificationChanged: ['changed', 'tool'],
-    bindingComparison: { status: 'not-compared' },
   });
 });
 
-test('observation changes keep service tasks out of the directly changed slice', (t) => {
+test('a rule change affects integration, service and verification tasks together', (t) => {
   const { publish, run } = fixture(t);
-  const newObligation = `client-obligation-${'2'.repeat(64)}`;
-  const client = task('observed', 'client', [newObligation]);
-  const verification = task('observed', 'verification', [newObligation]);
-  const service = task('observed');
-  const dependent = task('consumer');
-  const consumer = slice('consumer', ['observed']);
-  publish('v1', [slice('observed'), consumer], {
-    tasks: [
-      task('observed', 'client'),
-      task('observed', 'verification'),
-      service,
-      dependent,
-    ],
-  });
-  publish(
-    'v2',
-    [
-      { ...slice('observed', [], differentDigest), serviceDigest: sameDigest },
-      consumer,
-    ],
-    { tasks: [client, verification, service, dependent] },
+  const tasks = ['client', 'service', 'verification'].map((role) =>
+    task('orders', role),
   );
+  tasks[2].requires = [tasks[1].taskId];
+  publish('v1', [slice('orders')], { tasks });
+  publish('v2', [slice('orders', [], differentDigest)], { tasks });
   const result = run();
   assert.equal(result.status, 0, result.stderr);
   const impact = JSON.parse(result.stdout.trim().split('\n').at(-1));
-  assert.deepEqual(impact, {
-    affectedTaskIds: [
-      client.taskId,
-      verification.taskId,
-      dependent.taskId,
-    ].sort(),
-    clientObligationIds: [newObligation],
-    verificationChanged: [],
-    bindingComparison: { status: 'not-compared' },
-  });
+  assert.deepEqual(
+    impact.affectedTaskIds,
+    tasks.map(({ taskId }) => taskId).sort(),
+  );
 });
 
-for (const field of [
-  'semanticDigest',
-  'serviceDigest',
-  'verificationDigest',
-  'toolDigests',
-]) {
+for (const field of ['semanticDigest', 'verificationDigest', 'toolDigests']) {
   test(`rejects missing ${field} in both revisions before reporting impact`, (t) => {
     const { publish, run } = fixture(t);
     const entry = slice('unchanged');
@@ -403,22 +367,34 @@ test('rejects a rehashed removed task with a forged identity', (t) => {
   assert.equal(result.stdout, '');
 });
 
-test('rejects task and obligation indexes that disagree with the plan', (t) => {
+test('rejects task indexes that disagree with the plan', (t) => {
   const { publish, run } = fixture(t);
-  const obligationId = `client-obligation-${'3'.repeat(64)}`;
   publish('v1', []);
-  for (const field of ['taskIds', 'clientObligationIds']) {
-    publish('v2', [slice('added')], {
-      tasks: [task('added', 'client', [obligationId])],
-      editManifest(manifest) {
-        manifest.data.slices[0][field] = [];
-      },
-    });
-    const result = run();
-    assert.equal(result.status, 1, result.stderr);
-    assert.ok(result.stderr.includes(`added ${field} do not match plan`));
-    assert.equal(result.stdout, '');
-  }
+  publish('v2', [slice('added')], {
+    editManifest(manifest) {
+      manifest.data.slices[0].taskIds = [];
+    },
+  });
+  const result = run();
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /added taskIds do not match plan/);
+  assert.equal(result.stdout, '');
+});
+
+test('rejects HTTP obligations assigned to a frontend task', (t) => {
+  const { publish, run } = fixture(t);
+  publish('v1', []);
+  const service = task('added');
+  publish('v2', [slice('added')], {
+    tasks: [
+      service,
+      { ...task('added', 'client'), obligationRefs: service.obligationRefs },
+    ],
+  });
+  const result = run();
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /invalid obligationRefs/);
+  assert.equal(result.stdout, '');
 });
 
 test('rejects an incomparable revision and invalid OpenAPI references before reporting impact', (t) => {
