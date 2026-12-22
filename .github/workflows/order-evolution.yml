@@ -1,0 +1,66 @@
+name: Order evolution
+
+on: [pull_request, push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  order-evolution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the pull request base
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .evidence-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+      - name: Install the pinned Evidence CLI
+        id: install
+        run: scripts/install-evidence
+      - name: Verify both contracts
+        shell: bash
+        run: |
+          status=0
+          for version in v1 v2; do
+            args=(--workspace "$version")
+            if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+              args+=(--baseline-workspace ".evidence-baseline/$version" --require-baseline)
+            fi
+            scripts/evidence verify contract "${args[@]}" || status=$?
+          done
+          exit "$status"
+      - name: Compare the order revisions
+        if: always() && steps.install.outcome == 'success'
+        shell: bash
+        run: |
+          status=0
+          scripts/evidence diff v1 v2 --format json || status=$?
+          scripts/evidence impact --workspace v2 --baseline-workspace v1 || status=$?
+          node --test affected-slices.test.mjs || status=$?
+          node affected-slices.mjs || status=$?
+          node reference-server.mjs || status=$?
+          exit "$status"
+      - name: Upload contract reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-order-evolution
+          path: |
+            v1/.evidence/reports/*.json
+            v1/.evidence/reports/*.md
+            v1/.evidence/reports/*.xml
+            v1/.evidence/reports/*.sarif
+            v2/.evidence/reports/*.json
+            v2/.evidence/reports/*.md
+            v2/.evidence/reports/*.xml
+            v2/.evidence/reports/*.sarif
+          include-hidden-files: true
+          if-no-files-found: error
