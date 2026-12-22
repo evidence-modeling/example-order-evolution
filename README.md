@@ -1,5 +1,15 @@
 # 订单演进 · Order evolution
 
+桌面端可分别打开 `v1` 和 `v2`。已安装 Evidence CLI 时，在这里运行 `evidence diff v1 v2 --format markdown`。
+
+下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+
+```sh
+pnpm install
+pnpm examples:fetch workflows/order-evolution
+pnpm nx build cli
+```
+
 `v1/` 保留九五折计价与整单发货。`v2/` 保留原入口，新添可重复提交的分批发货申请与独立回执：会员批次按九折计价，非会员批次仍按九五折。两版模型 ID 相同，旧客户端无须提交任何新字段。
 
 两版都从 `GET /` 的 `ev:orders` 发现订单列表，用 `application/problem+json` 返回错误。`v2` 还可以沿订单的 `ev:child-batch-shipments` 读取分批申请，整单发货时该集合为空。切片比较会先核对每份 OpenAPI 文件与同版清单记录的字节摘要，再检查两版的服务入口和错误格式。
