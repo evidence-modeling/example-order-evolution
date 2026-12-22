@@ -1,6 +1,6 @@
 # Bruno acceptance
 
-Plan digest `sha256:4dcddd27dcc539c1d36cb637fcd3b37ffdbd562146ba242c29b61811b9476301`. The collection runs with official Bruno CLI 4.3.0 in its safe sandbox.
+Plan digest `sha256:257ab3406126745b8619f707636596a9a5e24a557221eb585c89a96a4b8b611d`. The collection runs with official Bruno CLI 4.3.0 in its safe sandbox.
 
 Pass `--env-var "host=$BRUNO_TEST_HOST"` to target a different test service origin. Set `BRUNO_TEST_HOST` to that origin, for example `http://127.0.0.1:8080`. Evidence manages `environments/test.bru` and its business clocks.
 
